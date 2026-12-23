@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>產品圖鑑</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<style>
+/* ===== 配色：苔綠 × 暖石 ===== 由深到淺做出層次
+   頁首／頁尾 深苔綠 → 區塊 深沙 → 主底 暖石 → 卡片 奶油 */
+:root{
+  --moss-dk:#7a2631; --moss:#b23a48; --moss-lt:#f6e4e5;
+  --stone:#f4f2ed; --stone-2:#ecebe4; --sand:#e6e4db; --line:#dcd9ce;
+  --card:#fbfaf7; --paper:#fbfaf7;
+  --ink:#2e3033; --mut:#575b5f;
+  --clay:#b23a48; --ochre:#85622a; --ochre-bg:#f0e5c6;
+  --t-herbal:#e2eae3; --t-health:#e0e7eb; --t-beauty:#f3e3e2; --t-daily:#f0e8d0;
+  --gut:max(40px,calc((100vw - 1480px)/2 + 40px)); --rad:120px;
+  --sh:0 1px 2px rgba(46,48,51,.08),0 6px 16px rgba(46,48,51,.06);
+  --sh-h:0 2px 4px rgba(46,48,51,.12),0 12px 26px rgba(46,48,51,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;font-size:17px;line-height:1.85;letter-spacing:.04em;color:var(--ink);background:var(--stone)}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer;background:none;border:0;padding:0}
+a{color:var(--moss)}
+h1,h2,h3,h4{margin:0;font-weight:600}
+
+/* ---------- 頁首（深色錨點） ---------- */
+.top{position:sticky;top:0;z-index:30;background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:20px;padding:12px var(--gut)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-size:16px;letter-spacing:.24em;font-weight:600;white-space:nowrap}
+.logo{width:42px;height:42px;display:block;flex:none}
+.nav{display:flex;gap:6px;margin-left:8px}
+.nav a{color:var(--mut);text-decoration:none;font-size:16px;padding:6px 14px;border-radius:999px;white-space:nowrap}
+.nav a:hover{background:var(--moss-lt);color:var(--moss-dk)}
+.search{margin-left:auto;position:relative;width:min(380px,100%)}
+.search input{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:999px;padding:8px 18px 8px 44px;font:inherit;font-size:16px;color:var(--ink);background:var(--stone);outline:none}
+.search input:focus{border-color:var(--moss);background:#fff}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mut)}
+
+/* ---------- 精簡開頭：標題列 + 分類頁籤 ---------- */
+.wrap{padding:0 var(--gut)}
+.eyebrow{font-size:14px;color:var(--moss);letter-spacing:.3em;font-weight:600;margin-bottom:2px}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-top:26px}
+.intro h1{font-size:clamp(24px,2.6vw,30px);letter-spacing:.12em}
+.intro p{margin:2px 0 0;font-size:16px;color:var(--mut)}
+.stats{display:flex;gap:18px;font-size:15px;color:var(--mut);flex-basis:100%;margin-top:2px}
+.jump{display:none;font-size:15px;color:var(--moss);margin-top:2px}
+.stats b{font-size:22px;font-weight:600;color:var(--moss);margin-right:4px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.cat{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:999px;padding:5px 18px 5px 5px;box-shadow:var(--sh);border:2px solid transparent;text-align:left;transition:box-shadow .2s,border-color .2s,background .2s}
+.cat .ph{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.cat[data-c=all] .ph{background:var(--moss-lt);font-size:18px;font-weight:600;color:var(--moss-dk)}
+.cat[data-c=herbal] .ph{background:var(--t-herbal)}.cat[data-c=health] .ph{background:var(--t-health)}
+.cat[data-c=beauty] .ph{background:var(--t-beauty)}.cat[data-c=daily] .ph{background:var(--t-daily)}
+.cat .ph img{width:78%;height:78%;object-fit:contain}
+.cat h3{font-size:17px;letter-spacing:.08em;line-height:1.3;white-space:nowrap}
+.cat p{margin:0;font-size:14px;color:var(--mut);line-height:1.2}
+.cat:hover{box-shadow:var(--sh-h);border-color:var(--line)}
+.cat.on{background:var(--moss-lt);border-color:var(--moss);color:var(--moss-dk)}
+.cat.on p{color:var(--mut)}
+.cat.on[data-c] .ph{background:#fff;box-shadow:none}
+.cat.on[data-c=all] .ph{color:var(--moss)}
+
+/* ---------- 五大系統（深沙色帶） ---------- */
+.five{background:var(--sand);padding:60px 0 64px;scroll-margin-top:70px}
+.five h2,.shop h2{font-size:clamp(26px,3vw,34px);letter-spacing:.14em}
+.five .lead{font-size:17px;color:var(--mut);max-width:none;margin:8px 0 28px}
+.fgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.fcard{background:var(--card);border-radius:20px;padding:22px 16px;text-align:center;box-shadow:var(--sh);border:2px solid transparent;transition:box-shadow .2s,border-color .2s}
+.fcard:hover{box-shadow:var(--sh-h);border-color:var(--moss)}
+.fcard .el{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;font-size:21px;font-weight:600;color:var(--moss-dk);background:var(--moss-lt)}
+.fcard h4{font-size:20px;letter-spacing:.1em}
+.fcard .s{font-size:15px;color:var(--moss);margin:2px 0;font-weight:500}
+.fcard .o{font-size:14px;color:var(--mut)}
+.fnote{display:flex;gap:8px 24px;flex-wrap:wrap;margin-top:24px;font-size:15px;color:var(--mut)}
+.fsteps{display:flex;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--ink)}
+.fsteps span:not(:last-child):after{content:"›";margin:0 12px;color:#aaa8a0}
+
+/* ---------- 產品一覽 ---------- */
+.shop{padding:6px 0 56px;scroll-margin-top:70px}
+.filters{display:grid;gap:12px;margin:18px 0 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lab{font-size:15px;color:var(--mut);min-width:76px;letter-spacing:.1em}
+.chip{min-height:40px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:5px 18px;font-size:16px;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--moss)}
+.chip.on{background:var(--moss-lt);border-color:var(--moss);color:var(--moss-dk);font-weight:600}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.count{font-size:16px;color:var(--mut)}
+select{min-height:40px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);padding:4px 16px;font:inherit;font-size:16px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:24px 20px;margin-top:18px}
+.card{display:flex;flex-direction:column;text-align:left;background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--sh);border:2px solid transparent;transition:box-shadow .2s,border-color .2s}
+.card:hover{box-shadow:var(--sh-h);border-color:var(--moss)}
+.card .ph{aspect-ratio:1;display:grid;place-items:center;position:relative}
+.card[data-cat=herbal] .ph{background:#eaf0ea}.card[data-cat=beauty] .ph{background:#f7ebea}.card[data-cat=daily] .ph{background:#f6f0de}
+.card .ph img{width:80%;height:80%;object-fit:contain}
+.badges{position:absolute;top:12px;left:12px;display:flex;gap:6px}
+.b{font-size:14px;padding:1px 11px;border-radius:999px;background:var(--moss-lt);color:var(--moss-dk);font-weight:500}
+.b.gold{background:var(--ochre-bg);color:var(--ochre)}.b.gray{background:#e4e2da;color:#5b5f63}
+.card .bd{padding:14px 18px 18px;display:flex;flex-direction:column;gap:2px;flex:1}
+.card .sub{font-size:14px;color:var(--moss);font-weight:500}
+.card h4{font-size:19px;letter-spacing:.08em;line-height:1.5}
+.card .tl{font-size:15px;color:var(--mut);line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .pr{margin-top:auto;padding-top:8px;font-size:19px;font-weight:600;color:var(--clay)}
+.card .pr span,.card .pr em{font-size:14px;font-weight:400;font-style:normal;color:var(--mut);margin-left:6px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:70px 0;font-size:17px}
+
+footer{background:var(--sand);color:var(--mut);font-size:14px;line-height:2;padding:44px 0}
+footer a{color:var(--moss-dk)}
+
+/* ---------- 產品視窗 ---------- */
+.mask{position:fixed;inset:0;background:rgba(46,48,51,.5);z-index:50;display:none;justify-content:center;align-items:flex-start;overflow:auto;padding:30px 16px}
+.mask.show{display:flex}
+.modal{background:var(--paper);border-radius:0 72px 0 72px;max-width:1240px;width:100%;position:relative;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.x{display:none;position:fixed;top:24px;right:max(16px,calc((100vw - 1240px)/2 - 66px));width:50px;height:50px;border-radius:50%;background:var(--card);color:var(--ink);font-size:19px;z-index:60;box-shadow:var(--sh-h)}
+.mask.show .x{display:block}
+.x:hover{background:var(--moss-lt);color:var(--moss-dk)}
+.m-top{display:grid;grid-template-columns:5fr 6fr}
+.gal{padding:34px 28px;border-radius:0 0 90px 0;background:var(--t-herbal)}
+.modal[data-cat=beauty] .gal{background:var(--t-beauty)}.modal[data-cat=daily] .gal{background:var(--t-daily)}
+.gal .big{aspect-ratio:1;background:var(--card);border-radius:50%;display:grid;place-items:center;overflow:hidden}
+.gal .big img{width:84%;height:84%;object-fit:contain}
+.thumbs{display:flex;gap:10px;margin-top:16px;justify-content:center;flex-wrap:wrap}
+.thumbs button{width:60px;height:60px;border-radius:50%;border:2px solid transparent;background:var(--card);padding:5px;overflow:hidden}
+.thumbs button.on{border-color:var(--moss)}
+.thumbs img{width:100%;height:100%;object-fit:contain}
+.info{padding:40px 44px 20px 34px}
+.crumb{font-size:14px;color:var(--moss);letter-spacing:.16em;font-weight:500}
+.info h2{font-size:clamp(26px,3vw,34px);letter-spacing:.1em;margin:4px 0 2px}
+.tag{font-size:17px;color:var(--mut);margin-bottom:14px}
+.pricebox{padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pgrid{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 0}
+.pgrid>div{padding:0 22px;border-left:1px solid var(--line)}
+.pgrid>div:first-child{padding-left:0;border-left:0}
+.pgrid small{display:block;font-size:14px;color:var(--mut);letter-spacing:.08em;line-height:1.5}
+.sku{margin-top:8px;font-size:14px;color:var(--mut);line-height:1.6}
+.p1 b{font-size:28px;font-weight:600;color:var(--clay);line-height:1.2}
+.p2 b{font-size:20px;font-weight:600;color:var(--moss);line-height:1.2}
+.p2.qv b{color:var(--green-dk)}
+.lbl{font-size:14px;color:var(--mut);letter-spacing:.12em;margin:18px 0 8px}
+.vars{display:flex;flex-wrap:wrap;gap:8px}
+.vars button{min-height:44px;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:6px 16px;text-align:left;font-size:15px;line-height:1.5;transition:border-color .15s,background .15s}
+.vars button:hover{border-color:var(--moss)}
+.vars button small{display:block;font-size:14px;color:var(--clay)}
+.vars button.on{background:var(--moss-lt);border-color:var(--moss);color:var(--moss-dk)}
+.vars button.on small{color:var(--clay)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:var(--ochre-bg);color:var(--ochre);border-radius:999px;padding:2px 16px;font-size:15px}
+.official{display:inline-block;margin-top:18px;font-size:16px}
+
+.sec{padding:6px 44px}
+.sec h3{font-size:19px;letter-spacing:.14em;margin:26px 0 12px;display:flex;align-items:center;gap:12px}
+.sec h3:before{content:"";width:6px;height:20px;border-radius:3px;background:var(--moss)}
+.sec p{margin:0;font-size:16px}
+.feat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+.feat li{position:relative;padding:8px 0 8px 22px;font-size:16px;border-bottom:1px dashed var(--line)}
+.feat li:before{content:"";position:absolute;left:2px;top:19px;width:8px;height:8px;border-radius:50%;background:var(--moss)}
+.ing{display:flex;flex-wrap:wrap;gap:8px}
+.ing span{background:var(--moss-lt);color:var(--moss-dk);border-radius:999px;padding:2px 16px;font-size:15px}
+.use{background:var(--stone-2);border-left:5px solid var(--ochre);border-radius:0 18px 18px 0;padding:14px 22px}
+.use p+p{margin-top:6px}
+.note{font-size:14px;color:var(--mut);padding:14px 44px 34px}
+
+.gloss{margin-top:16px;background:var(--stone);border:1px solid var(--line);border-radius:20px;padding:4px 20px 14px}
+.gloss summary{cursor:pointer;list-style:none;padding:12px 0;font-size:16px;font-weight:600;color:var(--moss);display:flex;gap:8px}
+.gloss summary::-webkit-details-marker{display:none}
+.gloss summary:after{content:"＋";margin-left:auto;color:var(--mut)}
+.gloss[open] summary:after{content:"－"}
+.gloss dl{margin:0;display:grid;grid-template-columns:minmax(7.5em,max-content) 1fr;gap:0 22px}
+.gloss dt,.gloss dd{margin:0;padding:10px 0;border-top:1px dashed var(--line);font-size:16px}
+.gloss dt{font-weight:600}
+.gnote{font-size:14px;color:var(--mut);margin:10px 0 0}
+
+.book{margin:26px 44px 6px;padding:2px 28px 20px;background:#f0eee7;border-radius:0 40px 0 40px}
+.book-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:20px}
+.book-h b{font-size:18px;letter-spacing:.14em}
+.book-h .lock{font-size:14px;color:var(--ochre);background:var(--ochre-bg);border-radius:999px;padding:0 12px}
+.book-g{font-size:15px;color:var(--moss);margin:2px 0 0}
+.book h4{font-size:15px;letter-spacing:.16em;color:var(--moss);margin:18px 0 8px}
+.book ol{margin:0;padding-left:22px;font-size:16px}.book ol li{padding:2px 0}
+.book .tips li{color:var(--mut)}
+.book .ing span{background:var(--card)}
+.elchip{display:inline-block;background:var(--card);border-radius:999px;padding:2px 16px;font-size:15px;margin-top:10px}
+.cmpwrap{overflow-x:auto}
+.cmp2{border-collapse:collapse;font-size:14.5px;min-width:560px;width:100%;background:var(--card)}
+.cmp2 th,.cmp2 td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp2 th{color:var(--moss);font-weight:600}
+.cmp2 td:first-child{color:var(--mut);white-space:nowrap}
+
+/* ---------- 平板 ---------- */
+@media(max-width:1100px){
+  .fgrid{grid-template-columns:repeat(3,1fr)}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+}
+@media(max-width:900px){
+  .m-top{grid-template-columns:1fr}
+  .gal{border-radius:0 0 60px 0}.gal .big{max-width:420px;margin:auto}
+  .info{padding:26px}
+  .feat{grid-template-columns:1fr}
+}
+/* ---------- 手機 ---------- */
+@media(max-width:700px){
+  :root{--gut:16px}
+  .nav{display:none}
+  .top-in{padding:10px var(--gut);gap:10px}
+  .brand>span:last-child{display:none}
+  .intro{padding-top:16px;gap:4px}
+  .intro h1{font-size:22px}
+  .intro p{font-size:15px}
+  .stats{display:none}
+  .jump{display:inline-block!important}
+  .cats{gap:8px;margin-top:14px}
+  .cat{padding:6px 16px;gap:6px;box-shadow:none;border:1.5px solid var(--line)}
+  .cat .ph{display:none}
+  .cat h3{font-size:16px;letter-spacing:.04em}.cat p{display:none}
+  .cat.on{border-color:var(--moss)}
+  .filters{margin:14px 0 8px}
+  .lab{min-width:100%;font-size:14px}
+  .chip{font-size:15px;padding:4px 14px;min-height:38px}
+  .tools{flex-direction:row;margin-top:6px}
+  .count{font-size:15px}
+  select{min-height:38px;font-size:15px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:14px 12px;margin-top:12px}
+  .card{border-radius:16px}
+  .card .ph{aspect-ratio:1/.85}
+  .card .ph img{width:74%;height:74%}
+  .badges{top:8px;left:8px}.b{font-size:14px;padding:0 9px}
+  .card .bd{padding:10px 12px 14px}
+  .card .sub{font-size:14px}.card h4{font-size:16px;letter-spacing:.04em}
+  .card .tl{font-size:14px;-webkit-line-clamp:2}
+  .card .pr{font-size:17px}.card .pr span,.card .pr em{font-size:14px;margin-left:5px}.card .pr span{display:inline-block}
+  .five{padding:40px 0 48px}
+  .five h2{font-size:24px}
+  .fgrid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .fcard{padding:16px 10px}.fcard:last-child{grid-column:1/-1}
+  .mask{padding:0}
+  .modal{border-radius:0;min-height:100%}
+  .x{top:10px;right:10px;width:46px;height:46px}
+  .gal{padding:60px 18px 18px;border-radius:0 0 40px 0}
+  .gal .big{max-width:210px;margin:auto}
+  .thumbs{margin-top:12px}.thumbs button{width:48px;height:48px}
+  .info{padding:18px 18px 10px}
+  .info h2{font-size:26px}
+  .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 0}.pgrid>div{padding:0 0 0 16px}.pgrid>div:nth-child(odd){padding-left:0;border-left:0}
+  .sec{padding:0 18px}.sec h3{font-size:18px;margin:22px 0 10px}.note{padding:12px 18px 28px}
+  .book{margin:16px 12px 6px;padding:2px 14px 14px;border-radius:0 26px 0 26px}
+  .gloss{padding:2px 14px 12px}
+  .gloss dl{grid-template-columns:1fr}.gloss dt{padding-bottom:0}.gloss dd{border-top:0;padding-top:2px}
+}
+@media(max-width:340px){.grid{grid-template-columns:1fr}}
+
+/* ===== 清新綠 × 標誌紅：漸層背景與緩慢動態 ===== */
+:root{--green:#5aa17f; --green-dk:#2f6f55; --green-lt:#e0efe5; --t-herbal:#d9ecdf; --t-health:#d8e8ec}
+html{background:#eef5ef}
+body{background:transparent}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(180deg,#e9f4ec 0%,#f3f6ef 38%,#f6f3ec 100%)}
+.bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 30s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:560px;height:560px;left:-140px;top:-120px;background:#c6e5d1}
+.bg i:nth-child(2){width:440px;height:440px;right:-120px;top:160px;background:#f5d8d4;animation-duration:36s}
+.bg i:nth-child(3){width:520px;height:520px;left:28%;bottom:-200px;background:#dcebc8;animation-duration:42s}
+@keyframes drift{to{transform:translate(70px,50px) scale(1.12)}}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(3deg)}}
+@keyframes glow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.85;transform:scale(1.06)}}
+
+/* 頁首：半透明加彩色細線 */
+.top{background:rgba(251,250,247,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:0}
+.top:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--green),#e3bd62 55%,var(--moss))}
+.nav a:hover{background:var(--green-lt);color:var(--green-dk)}
+
+/* 標題區插圖 */
+.shop{position:relative}
+.deco{position:absolute;right:var(--gut);top:4px;width:min(250px,24vw);pointer-events:none;z-index:0}
+.deco svg{width:100%;height:auto;display:block;overflow:visible}
+.deco .sun{transform-origin:215px 62px;animation:glow 7s ease-in-out infinite}
+.deco .l1{transform-origin:40px 190px;animation:sway 9s ease-in-out infinite}
+.deco .l2{transform-origin:112px 196px;animation:sway 11s ease-in-out infinite reverse}
+.shop .wrap{position:relative;z-index:1}
+
+/* 綠色取代原本大量使用主色的地方 */
+.eyebrow,.kicker,.crumb,.card .sub,.book-g,.book h4,.fcard .s,.gloss summary{color:var(--green-dk)}
+.sec h3:before{background:var(--green)}
+.feat li:before{background:var(--green)}
+.ing span{background:var(--green-lt);color:var(--green-dk)}
+.fcard .el{background:var(--green-lt);color:var(--green-dk)}
+.fcard:hover,.card:hover,.chip:hover,.vars button:hover{border-color:var(--green)}
+.stats b{color:var(--green-dk)}
+.cat[data-c=all] .ph{background:var(--green-lt);color:var(--green-dk)}
+.b{background:var(--green-lt);color:var(--green-dk)}
+.b.gold{background:var(--ochre-bg);color:var(--ochre)}
+.official,a{color:var(--green-dk)}
+.thumbs button.on{border-color:var(--green)}
+.search input:focus{border-color:var(--green)}
+
+/* 各區塊漸層 */
+.five{background:linear-gradient(135deg,#d6ebdd 0%,#e7f1e2 55%,#f4eee2 100%);border-radius:56px 56px 0 0;position:relative;overflow:hidden}
+.five:before{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#f3dba0,rgba(243,219,160,0) 70%);opacity:.7;animation:glow 9s ease-in-out infinite}
+.five .wrap{position:relative}
+.fcard{background:linear-gradient(180deg,#fdfcf9,#f6f9f4)}
+.card .ph{background:linear-gradient(160deg,#fbfdfb,var(--t-herbal))}
+.card[data-cat=herbal] .ph{background:linear-gradient(160deg,#fbfdfb,#dcefe2)}
+.card[data-cat=beauty] .ph{background:linear-gradient(160deg,#fffcfb,#f6dedb)}
+.card[data-cat=daily] .ph{background:linear-gradient(160deg,#fffdf6,#f4eac9)}
+.gal{background:linear-gradient(160deg,#e2f1e7,#f1f7ec)}
+.modal[data-cat=beauty] .gal{background:linear-gradient(160deg,#f7e3e0,#fbf1ea)}
+.modal[data-cat=daily] .gal{background:linear-gradient(160deg,#f5ecd0,#fbf5e2)}
+.book{background:linear-gradient(160deg,#e9f3ec,#f8f4e8)}
+.gloss{background:linear-gradient(180deg,#f7faf6,#f1f6f0)}
+.use{background:#f1f5ee;border-left-color:var(--green)}
+footer{background:linear-gradient(135deg,#d3e8da,#e4eed8);color:var(--mut)}
+footer a{color:var(--green-dk)}
+
+@media(max-width:900px){.deco{width:200px;opacity:.7}}
+@media(max-width:700px){.deco{display:none}.five{border-radius:36px 36px 0 0}}
+@media(prefers-reduced-motion:reduce){.bg i,.deco *,.five:before{animation:none!important}}
+
+/* 回到頂端 */
+.totop{position:fixed;right:max(16px,calc((100vw - 1480px)/2 + 24px));bottom:24px;z-index:40;width:52px;height:52px;border-radius:50%;background:var(--card);color:var(--moss);border:1.5px solid var(--line);box-shadow:var(--sh-h);display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s,background .15s,color .15s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop:hover{background:var(--moss);color:#fff;border-color:var(--moss)}
+.totop svg{width:22px;height:22px}
+.mask.show~.totop{display:none}
+@media(max-width:700px){.totop{width:48px;height:48px;right:14px;bottom:16px}}
+@media(prefers-reduced-motion:reduce){.totop{transition:none}}
+/* 五行圓環圖 */
+.fwrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px 44px;align-items:center;margin-top:8px}
+.segs{display:inline-flex;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:10px}
+.seg{min-height:40px;padding:4px 20px;border-radius:999px;font-size:16px;color:var(--mut)}
+.seg.on{background:var(--green-dk);color:#fff}
+.fdia{position:relative;width:min(100%,560px);aspect-ratio:1;margin:0 auto}
+.fdia svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fdia[data-mode=gen] .ctl,.fdia[data-mode=ctl] .gen{display:none}
+.fnode{position:absolute;width:25%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.25;border:2px solid rgba(255,255,255,.85);box-shadow:var(--sh);transition:box-shadow .2s}
+.fnode:hover{box-shadow:var(--sh-h)}
+.fnode.on{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--green-dk)}
+.fnode .e{font-size:clamp(20px,5.2vw,30px);font-weight:600;line-height:1.1}
+.fnode .n{font-size:clamp(14px,3.6vw,17px);font-weight:600}
+.fnode .sy{display:none;font-size:14px;opacity:.9}
+.legend{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--mut)}
+.legend i{display:inline-block;width:26px;height:0;border-top:2.5px solid #3f8a6a;vertical-align:middle;margin-right:8px}
+.legend .lc i{border-top:2px dashed #b9564d}
+.fpanel{background:rgba(251,250,247,.92);border:1px solid var(--line);border-radius:24px;padding:26px 28px;box-shadow:var(--sh)}
+.ftitle{display:flex;gap:14px;align-items:center;margin-bottom:8px}
+.fel{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:600;flex:none;border:2px solid #fff;box-shadow:var(--sh)}
+.ftitle h3{font-size:24px;letter-spacing:.1em}
+.ftitle p{margin:0;font-size:16px;color:var(--mut)}
+.fpanel dl{margin:0;display:grid;grid-template-columns:5.5em 1fr;gap:0 14px}
+.fpanel dt,.fpanel dd{margin:0;padding:9px 0;border-top:1px dashed var(--line);font-size:16px}
+.fpanel dt{color:var(--green-dk);font-weight:600}
+.fbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.fbtn{min-height:44px;padding:6px 20px;border-radius:999px;background:var(--green-dk);color:#fff;font-size:16px}
+.fbtn.ghost{background:transparent;color:var(--green-dk);border:1.5px solid var(--green-dk)}
+.fbtn:hover{filter:brightness(1.08)}
+@media(min-width:701px){.fnode .sy{display:block}}
+@media(max-width:900px){.fwrap{grid-template-columns:1fr}.fpanel{padding:20px 18px}}
+@media(max-width:700px){.fnode{width:27%;border-width:1.5px}.fpanel dl{grid-template-columns:1fr}.fpanel dt{border-top:1px dashed var(--line);padding-bottom:0}.fpanel dd{border-top:0;padding-top:2px}}
+/* 新手入門／產品搭配／品牌 */
+.sect{padding:72px 0 8px;scroll-margin-top:70px}
+.sect h2,.aboutband h2{font-size:clamp(26px,3vw,34px);letter-spacing:.14em}
+.lead{font-size:17px;color:var(--mut);max-width:none;margin:10px 0 26px}
+.quote{margin:18px 0 6px;padding:6px 0 6px 22px;border-left:5px solid var(--moss)}
+.quote p{margin:0;font-size:clamp(19px,2.2vw,24px);line-height:1.7;letter-spacing:.06em;font-weight:500}
+.quote cite{display:block;margin-top:6px;font-size:15px;color:var(--mut);font-style:normal}
+.quote.sm{border-left-color:var(--green)}.quote.sm p{font-size:17px;font-weight:400;color:#3d4a44}
+.srcnote{margin:22px 0 0;font-size:14px;color:var(--mut)}
+.eq{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch}
+.eqc{background:rgba(251,250,247,.9);border:1px solid var(--line);border-radius:24px;padding:22px 24px;box-shadow:var(--sh)}
+.eqc.hi{background:linear-gradient(160deg,#eaf4ee,#f8f5ea)}
+.eqc h3{font-size:24px;letter-spacing:.14em}
+.eqs{margin:2px 0 12px;font-size:15px;color:var(--mut)}
+.eqc ol{margin:0;padding:0;list-style:none;counter-reset:n}
+.eqc li{counter-increment:n;position:relative;padding:9px 0 9px 36px;border-top:1px dashed var(--line);font-size:16px}
+.eqc li:before{content:counter(n);position:absolute;left:0;top:10px;width:24px;height:24px;border-radius:50%;background:var(--green-lt);color:var(--green-dk);font-size:14px;font-weight:600;display:grid;place-items:center}
+.eqo{align-self:center;font-size:34px;color:var(--green-dk);font-weight:300}
+.cbar{display:flex;height:22px;border-radius:999px;overflow:hidden;margin:6px 0 14px;background:#e6ece6}
+.cbar i{display:block;height:100%}
+.cleg{list-style:none;margin:0;padding:0}
+.cleg li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px dashed var(--line);font-size:16px}
+.cleg i{width:14px;height:14px;border-radius:50%;flex:none}.cleg i.none{border:1.5px dashed var(--mut)}
+.cleg b{margin-left:auto;font-size:18px;color:var(--green-dk)}
+.cgroup{font-size:19px;letter-spacing:.14em;margin:30px 0 12px;display:flex;align-items:center;gap:12px}
+.cgroup:before{content:"";width:6px;height:20px;border-radius:3px;background:var(--green)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.combo{background:rgba(251,250,247,.92);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:var(--sh)}
+.combo h4{font-size:17px;letter-spacing:.04em;margin:12px 0 2px}
+.combo p{margin:0;font-size:15px;color:var(--mut);line-height:1.75}
+.cprods{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cp{display:inline-flex;align-items:center}
+.cp+.cp:before{content:"＋";color:var(--green-dk);font-size:18px;margin-right:8px}
+.cprods.seq .cp+.cp:before{content:"→"}
+.combo p{margin-top:12px!important}
+.cchip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:3px 14px 3px 4px;border-radius:999px;background:var(--stone);border:1.5px solid var(--line);font-size:15px;transition:border-color .15s}
+.cchip:hover{border-color:var(--green)}
+.cchip img{width:36px;height:36px;border-radius:50%;background:#fff;object-fit:contain;padding:2px}
+.gutbox{margin-top:36px;background:linear-gradient(160deg,#eaf4ee,#f8f5ea);border:1px solid var(--line);border-radius:28px;padding:26px 30px}
+.gutbox h3{font-size:22px;letter-spacing:.12em}
+.gutbox>p{margin:4px 0 14px;color:var(--mut)}
+.gstats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:12px}
+.gstats div,.astats div{background:rgba(255,255,255,.75);border-radius:18px;padding:12px 16px;text-align:center}
+.gstats b,.astats b{display:block;font-size:30px;font-weight:600;line-height:1.3;color:var(--moss)}
+.gstats span,.astats span{font-size:15px;color:var(--mut);line-height:1.5;display:block}
+.gutbox ul{margin:10px 0 16px;padding-left:22px;font-size:16px}.gutbox li{padding:2px 0}
+.aboutband{margin-top:64px;padding:72px 0 80px;background:linear-gradient(135deg,#eaf4ee,#f8f4ea);border-radius:56px 56px 0 0}
+.astats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:26px}
+.ablocks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ablocks article{background:rgba(251,250,247,.9);border:1px solid var(--line);border-radius:22px;padding:22px 24px}
+.ablocks h4{font-size:18px;letter-spacing:.1em;margin-bottom:6px;color:var(--green-dk)}
+.ablocks p{margin:0;font-size:16px;line-height:1.85}
+@media(max-width:1100px){.astats{grid-template-columns:repeat(3,1fr)}.ablocks{grid-template-columns:1fr}}
+@media(max-width:900px){.eq{grid-template-columns:1fr}.eqo{text-align:center;font-size:28px;line-height:1}.cgrid{grid-template-columns:1fr}}
+@media(max-width:700px){.sect{padding-top:52px}.aboutband{padding:52px 0 56px;border-radius:36px 36px 0 0}.astats{grid-template-columns:repeat(2,1fr)}.gstats{grid-template-columns:1fr}.gutbox{padding:20px 18px}.eqc{padding:18px}}
+/* 引言與說明：對齊、不提早斷行 */
+.lead{max-width:none;text-wrap:pretty}
+.quote{position:relative;margin:20px 0 18px;padding:22px 30px 20px 64px;border:0;border-radius:20px;background:rgba(255,255,255,.62);box-shadow:var(--sh)}
+.quote:before{content:"\201C";position:absolute;left:20px;top:6px;font-size:64px;line-height:1;font-family:Georgia,"Noto Serif TC",serif;color:var(--moss);opacity:.55}
+.quote p{text-wrap:pretty}
+.quote cite{margin-top:8px}
+.quote.sm{padding:16px 24px 14px 58px}
+.quote.sm:before{font-size:52px;left:18px;top:4px;color:var(--green);opacity:.7}
+.quote.sm p{font-size:17px}
+@media(max-width:700px){.quote{padding:18px 18px 16px 18px}.quote:before{position:static;display:block;height:30px;font-size:48px;line-height:1;margin-bottom:-2px}.quote.sm{padding:14px 18px}.quote.sm:before{font-size:40px;height:24px}}
+/* 產品搭配：產品圖為主，名稱放圖下 */
+.cgrid{grid-template-columns:repeat(var(--n2,2),minmax(0,1fr));gap:18px}
+.cgrid.n1{max-width:480px}
+.cgrid.n3 .combo:nth-child(3){grid-column:1/-1}
+@media(min-width:1200px){.cgrid,.cgrid.n1{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}.cgrid.n3 .combo:nth-child(3){grid-column:auto}.cgrid .combo:not(.wide){--im:84px;padding:24px 10px 20px}.cgrid .combo:not(.wide) .cchip span{white-space:nowrap}}
+.combo{--im:96px;display:flex;flex-direction:column;padding:24px 20px 20px}
+.combo.wide{grid-column:1/-1}
+.combo.wide{--im:104px}
+.cprods{display:flex;flex-wrap:nowrap;justify-content:center;align-items:flex-start;gap:0}
+.cp{flex:none;width:calc(var(--im) + 16px);display:flex;justify-content:center}
+.cp+.cp{width:auto}
+.cp+.cp:before{flex:none;align-self:flex-start;margin:calc(var(--im)/2 - 12px) 4px 0;font-size:20px;line-height:1.2}
+.cp+.cp .cchip{width:calc(var(--im) + 16px)}
+.cchip{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;width:calc(var(--im) + 16px);min-height:0;padding:0;border:0;background:none;border-radius:0;font-size:14px;line-height:1.45;color:var(--mut);text-align:center}
+.cchip img{width:var(--im);height:var(--im);padding:10px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 6px 16px rgba(47,111,85,.12);object-fit:contain;transition:border-color .15s,box-shadow .15s}
+.cchip:hover img{border-color:var(--green);box-shadow:0 8px 20px rgba(47,111,85,.2)}
+.cchip:hover span{color:var(--green-dk)}
+.cchip span{display:block;max-width:100%;overflow-wrap:anywhere}
+.combo>p{margin:auto 0 0!important;padding-top:16px;font-size:16px;line-height:1.8;color:var(--ink);text-align:center;text-wrap:balance}
+.combo .cprods{margin-bottom:16px}
+.gutbox .cprods{flex-wrap:wrap;gap:14px 0}
+.gutbox .cprods .cp+.cp:before{margin-top:calc(var(--im)/2 - 12px)}
+.gutbox{--im:96px}
+@media(max-width:900px){.cgrid,.cgrid.n1{grid-template-columns:1fr;max-width:none}.cgrid.n3 .combo:nth-child(3){grid-column:auto}.combo,.combo.wide{--im:100px}}
+@media(max-width:700px){
+  .combo,.combo.wide{--im:84px;padding:20px 14px 18px}
+  .combo .cprods.many,.gutbox .cprods{display:grid;grid-template-columns:1fr 1fr;gap:16px 8px;justify-items:center}
+  .combo .cprods.many{--im:92px}
+  .combo .cprods.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:0 4px;--im:76px}
+  .cprods.many .cp,.cprods.many .cp+.cp,.cprods.tri .cp,.cprods.tri .cp+.cp{width:100%}
+  .cprods.many .cp+.cp:before,.cprods.tri .cp+.cp:before{display:none}
+  .cprods.many .cchip,.cprods.many .cp+.cp .cchip,.cprods.tri .cchip,.cprods.tri .cp+.cp .cchip{width:100%;max-width:130px}
+}
+.sdiv{grid-column:1/-1;margin:14px 0 2px;padding-top:18px;border-top:1px dashed var(--line);font-size:15px;color:var(--mut)}
+/* 下拉選單：自訂箭頭 */
+select{appearance:none;-webkit-appearance:none;padding:4px 40px 4px 18px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none' stroke='%232f6f55' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:14px 9px}
+select:hover,select:focus{border-color:var(--green);outline:0}
+/* 產品圖框：圓角方形＋留白，滿版照片不再被圓形裁切 */
+.gal .big{border-radius:28px;padding:14px}
+.gal .big img{width:100%;height:100%;border-radius:16px}
+.thumbs button{border-radius:14px;padding:4px}
+.thumbs img{border-radius:10px}
+/* 產品圖：白底產品照融入底色（柔光暈），滿版照片以圓角相片呈現，不再有框中框 */
+.gal .big{background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.95) 0,rgba(255,255,255,.75) 48%,rgba(255,255,255,0) 72%);border-radius:0;padding:0;overflow:visible}
+.gal .big img{border-radius:0;mix-blend-mode:multiply;width:92%;height:92%}
+@media(max-width:700px){.gal .big{max-width:280px}}
+.gal .big.bleed{background:none}
+.gal .big.bleed img{mix-blend-mode:normal;width:100%;height:100%;border-radius:26px;box-shadow:0 14px 34px rgba(47,70,60,.2)}
+/* 分頁：同一個 HTML 內切換 */
+[data-pg]{display:none}
+body[data-page=shop] [data-pg=shop],body[data-page=philo] [data-pg=philo],body[data-page=combo] [data-pg=combo],body[data-page=about] [data-pg=about]{display:block}
+.nav a{border:1.5px solid transparent;font-weight:500;transition:background .15s,color .15s}
+.nav a.on{background:var(--green-lt);color:var(--green-dk);border-color:rgba(47,111,85,.28);font-weight:600}
+.nav a.on:hover{background:var(--green-lt)}
+.aboutband{margin-top:24px}
+@media(max-width:700px){
+  .top-in{flex-wrap:wrap}
+  .search{flex:1;margin-left:0}
+  .nav{display:flex!important;order:3;width:100%;margin:0 -4px;padding:0 4px 2px;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:1;text-align:center;padding:6px 8px;font-size:15px}
+}
+</style></head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="#shop" aria-label="產品圖鑑"><img class="logo" src="favicon.svg" alt=""><span>產品圖鑑</span></a>
+  <nav class="nav" id="nav" aria-label="主選單"><a href="#shop" data-nav="shop">產品</a><a href="#philo" data-nav="philo">新手入門</a><a href="#combo" data-nav="combo">產品搭配</a><a href="#about" data-nav="about">品牌</a></nav>
+  <label class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="搜尋產品名稱、功效、成分" aria-label="搜尋產品">
+  </label>
+</div></header>
+
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<main class="shop" id="shop" data-pg="shop"><div class="deco" aria-hidden="true">
+    <svg viewBox="0 0 260 200">
+      <circle class="sun" cx="215" cy="62" r="34" fill="#f1d27c" opacity=".6"/>
+      <path class="l1" d="M40 190C18 118 66 62 142 72C152 144 100 196 40 190Z" fill="#5aa17f" opacity=".32"/>
+      <path class="l2" d="M112 196C100 146 140 114 192 124C198 170 162 200 112 196Z" fill="#a8cf9c" opacity=".4"/>
+    </svg>
+  </div>
+  <div class="wrap">
+  <div class="intro">
+    <div><h1>產品圖鑑</h1><p>快速找產品、看介紹。可用名稱、功效或成分搜尋。</p><a class="jump" href="#philo">新手？看入門介紹 ↓</a></div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="cats" id="cats"></div>
+  <div class="filters">
+    <div class="row" id="subRow"></div>
+    <div class="row" id="needRow"></div>
+  </div>
+  <div class="tools">
+    <span class="count" id="count"></span>
+    <select id="sort" aria-label="排序">
+      <option value="def">預設排序</option>
+      <option value="asc">價格由低到高</option>
+      <option value="desc">價格由高到低</option>
+      <option value="qvasc">QV 由低到高</option>
+      <option value="qvdesc">QV 由高到低</option>
+    </select>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></main>
+
+<section class="sect" id="philo" data-pg="philo"><div class="wrap" id="philoIn"></div></section>
+
+<section class="five" id="five" data-pg="philo"><div class="wrap" id="fiveIn"></div></section>
+
+<section class="sect" id="combo" data-pg="combo"><div class="wrap" id="comboIn"></div></section>
+
+<section class="aboutband" id="about" data-pg="about"><div class="wrap" id="aboutIn"></div></section>
+
+<footer><div class="wrap">
+  資料來源：<a href="https://tw.sunrider.com/shop" target="_blank" rel="noopener">官網</a>（擷取日期 2026-12-10）。本頁為個人整理，非官方網站，價格與規格以官網為準。<br>
+  產品說明與功效描述皆摘自官網，非醫療宣稱，不能取代藥物治療；有特殊健康狀況請諮詢專業人員。
+</div></footer>
+
+<div class="mask" id="mask" role="dialog" aria-modal="true"><button class="x" aria-label="關閉" data-close>✕</button><div class="modal" id="modal"></div></div>
+
+<button class="totop" id="totop" aria-label="回到頂端" title="回到頂端"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="data.js"></script>
+<script src="book.js"></script>
+<script src="guide.js"></script>
+<script src="gloss.js"></script>
+<script>
+const P = window.SR_PRODUCTS, M = window.SR_META;
+// 與官網一致的四大類；「健康補給」依健康需求歸類（同一批產品的功能導向索引）
+const CATS = [
+  {k:'herbal', name:'草本營養', en:'HERBAL',   desc:'草本來源、自然美味',   pic:'2000129'},
+  {k:'health', name:'健康補給', en:'WELLNESS', desc:'滋養健康、活躍生活',   pic:'2010129'},
+  {k:'beauty', name:'美容保養', en:'BEAUTY',   desc:'呵護肌膚、內外兼顧',   pic:'0206829'},
+  {k:'daily',  name:'生活用品', en:'LIFE',     desc:'不論是對人類、寵物與地球都是安全的', pic:'0205629'},
+];
+const inCat = (p, k) => k === 'all' || (k === 'health' ? p.needs.length > 0 : p.cat === k);
+const fmt = n => '$' + n.toLocaleString('en-US');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const BLEED = new Set(["img/057de024ab.webp","img/1e49f88d15.webp","img/264fe60755.webp","img/2c56acf545.webp","img/3b2317c81d.webp","img/3b9fbe7f1c.webp","img/3eff89adb2.webp","img/431f865118.webp","img/49f4b20034.webp","img/4e3512875c.webp","img/a063dcb1cc.webp","img/d438d901e4.webp","img/fb5b13cff2.webp"]);  // 滿版照片（非白底），圖框不加光暈
+const state = {cat:'all', sub:'all', need:'all', q:'', sort:'def'};
+
+const byId = id => P.find(p => p.id === id);
+const dv = p => p.variants[p.defaultVariant];
+const content = (p, v) => v.content || dv(p).content;
+const minPrice = p => Math.min(...p.variants.map(v => v.price));
+const minQv = p => Math.min(...p.variants.map(v => v.qv ?? Infinity));
+const pic = id => dv(byId(id)).imgs[0];
+
+function renderStatic(){
+  const nv = P.reduce((a, p) => a + p.variants.length, 0);
+  $('stats').innerHTML = `<span><b>${P.length}</b>款產品</span><span><b>${nv}</b>種規格口味</span>`;
+  $('cats').innerHTML = `<button class="cat" data-c="all"><div class="ph">全</div><div><h3>全部產品</h3><p>${P.length} 款</p></div></button>` +
+    CATS.map(c => `<button class="cat" data-c="${c.k}"><div class="ph"><img src="${esc(pic(c.pic))}" alt=""></div>
+     <div><h3>${esc(c.name)}</h3><p>${P.filter(p => inCat(p, c.k)).length} 款</p></div></button>`).join('');
+  $('cats').onclick = e => {
+    const b = e.target.closest('.cat'); if(!b) return;
+    state.cat = b.dataset.c; state.sub = 'all'; state.need = 'all'; update();
+  };
+}
+
+function renderFilters(){
+  document.querySelectorAll('.cat').forEach(b => b.classList.toggle('on', b.dataset.c === state.cat));
+  const subs = ['herbal','beauty','daily'].includes(state.cat) ? M.subs[state.cat] : [];
+  $('subRow').innerHTML = subs.length
+    ? `<span class="lab">子分類</span><button class="chip ${state.sub==='all'?'on':''}" data-s="all">全部</button>` +
+      subs.map(s => `<button class="chip ${state.sub===s?'on':''}" data-s="${esc(s)}">${esc(s)}</button>`).join('')
+    : '';
+  $('needRow').innerHTML = state.cat === 'health'
+    ? `<span class="lab">健康需求</span><button class="chip ${state.need==='all'?'on':''}" data-n="all">全部</button>` +
+      M.needs.map(n => `<button class="chip ${state.need===n?'on':''}" data-n="${esc(n)}">${esc(n)}</button>`).join('')
+    : '';
+}
+$('subRow').onclick = e => { const b = e.target.closest('.chip'); if(b){ state.sub = b.dataset.s; update(); } };
+$('needRow').onclick = e => { const b = e.target.closest('.chip'); if(b){ state.need = b.dataset.n; update(); } };
+$('q').oninput = e => { state.q = e.target.value.trim().toLowerCase(); update(); };
+$('sort').onchange = e => { state.sort = e.target.value; update(); };
+
+function haystack(p){
+  const parts = [p.name, ...p.subs, ...p.needs];
+  p.variants.forEach(v => { parts.push(v.label, v.sku); const c = content(p, v);
+    parts.push(c.tagline, c.desc, ...c.features, ...c.ingredients, ...c.includes); });
+  const bk = window.SR_BOOK[p.id];
+  if(bk) parts.push(bk.group, bk.tag, bk.ing, ...(bk.fn || []), ...(bk.use || []), ...(bk.tip || []));
+  return parts.join(' ').toLowerCase();
+}
+const HS = new Map(P.map(p => [p.id, haystack(p)]));
+const NM = new Map(P.map(p => [p.id, [p.name, ...p.variants.flatMap(v => [v.label, v.sku])].join(' ').toLowerCase()]));
+
+function filtered(){
+  let list = P.filter(p =>
+    inCat(p, state.cat) &&
+    (state.sub === 'all' || p.subs.includes(state.sub)) &&
+    (state.need === 'all' || p.needs.includes(state.need)) &&
+    (!state.q || HS.get(p.id).includes(state.q)));
+  if(state.q && state.sort === 'def') list = [...list].sort((a, b) => NM.get(b.id).includes(state.q) - NM.get(a.id).includes(state.q));
+  if(state.sort === 'asc') list = [...list].sort((a,b) => minPrice(a) - minPrice(b));
+  if(state.sort === 'desc') list = [...list].sort((a,b) => minPrice(b) - minPrice(a));
+  if(state.sort === 'qvasc') list = [...list].sort((a,b) => minQv(a) - minQv(b));
+  if(state.sort === 'qvdesc') list = [...list].sort((a,b) => minQv(b) - minQv(a));
+  return list;
+}
+
+function renderGrid(){
+  const list = filtered();
+  const hit = state.q ? list.filter(p => NM.get(p.id).includes(state.q)).length : 0, rest = list.length - hit, split = hit && rest && state.sort === 'def';
+  $('count').textContent = split ? `名稱符合 ${hit} 款，另有 ${rest} 款的說明中提到` : `共 ${list.length} 款產品`;
+  $('grid').innerHTML = list.length ? list.map((p, i) => (split && i === hit ? `<div class="sdiv">以下產品的說明中也有提到「${esc(state.q)}」</div>` : '') + (() => {
+    const v = dv(p), c = content(p, v), n = p.variants.length, multi = n > 1;
+    return `<button class="card" data-id="${p.id}" data-cat="${p.cat}">
+      <div class="ph"><img loading="lazy" src="${esc(v.imgs[0])}" alt="${esc(p.name)}">
+        <div class="badges">${multi ? `<span class="b gold">${n} 種規格</span>` : ''}</div></div>
+      <div class="bd"><div class="sub">${esc(p.subs[p.subs.length-1] || '')}</div>
+        <h4>${esc(p.name)}</h4><div class="tl">${esc(c.tagline)}</div>
+        <div class="pr">${fmt(minPrice(p))}${multi ? '<em>起</em>' : `<span>${esc(v.label)}</span>`}</div></div></button>`;
+  })()).join('') : '<div class="empty">找不到符合的產品，換個關鍵字或篩選看看。</div>';
+}
+
+/* 新手入門、產品搭配、品牌 */
+const chipOf = id => { const p = byId(id); return p ? `<span class="cp"><button class="cchip" data-open="${id}"><img src="${esc(dv(p).imgs[0])}" alt=""><span>${esc(p.name)}</span></button></span>` : ''; };
+function renderGuide(){
+  const G = window.SR_GUIDE, H = G.philo, src = `<p class="srcnote">${esc(G.src)}</p>`;
+  const ol = a => `<ol>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
+  const bar = H.clean.items.filter(x => x.pct).map(x => `<i style="width:${x.pct}%;background:${x.c}" title="${esc(x.n)} ${x.pct}%"></i>`).join('');
+  const leg = H.clean.items.map(x => `<li>${x.c ? `<i style="background:${x.c}"></i>` : '<i class="none"></i>'}${esc(x.n)}${x.pct ? `<b>${x.pct}%</b>` : ''}</li>`).join('');
+  $('philoIn').innerHTML = `<div class="eyebrow">PHILOSOPHY</div><h2>${esc(H.title)}</h2>
+    <blockquote class="quote"><p>${esc(G.quoteCore.t)}</p><cite>— ${esc(G.quoteCore.by)}</cite></blockquote>
+    <p class="lead">${esc(H.lead)}</p>
+    <div class="eq">
+      <div class="eqc"><h3>${H.nutrition.name}</h3><p class="eqs">${H.nutrition.sub}</p>${ol(H.nutrition.items)}</div>
+      <div class="eqo">＋</div>
+      <div class="eqc"><h3>${H.clean.name}</h3><p class="eqs">${H.clean.sub}（占比）</p><div class="cbar">${bar}</div><ul class="cleg">${leg}</ul></div>
+      <div class="eqo">＝</div>
+      <div class="eqc hi"><h3>${H.balance.name}</h3><p class="eqs">${H.balance.sub}</p>${ol(H.balance.items)}</div>
+    </div>${src}`;
+
+  const gut = G.gut;
+  $('comboIn').innerHTML = `<div class="eyebrow">COMBINATIONS</div><h2>產品搭配</h2>
+    <p class="lead">常見的搭配組合，點產品圖可以直接查看介紹。</p>
+    ${G.combos.map(g => { const its = [...g.items].sort((a, b) => (a.ids.length > 3) - (b.ids.length > 3)), small = its.filter(c => c.ids.length <= 3).length || 1;
+      return `<h3 class="cgroup">${esc(g.group)}</h3><div class="cgrid n${Math.min(small, 3)}" style="--n:${Math.min(small, 3)};--n2:${Math.min(small, 2)}">${its.map(c => `<article class="combo${c.ids.length > 3 ? ' wide' : ''}">
+        <div class="cprods${c.sep ? ' seq' : ''}${c.ids.length > 3 ? ' many' : c.ids.length === 3 ? ' tri' : ''}">${c.ids.map(chipOf).join('')}</div><p>${esc(c.note)}</p></article>`).join('')}</div>`; }).join('')}
+    <div class="gutbox"><h3>${esc(gut.title)}</h3><p>${esc(gut.lead)}</p>
+      <div class="gstats">${gut.stats.map(x => `<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>
+      <ul>${gut.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <div class="cprods many">${gut.ids.map(chipOf).join('')}</div></div>${src}`;
+  $('comboIn').onclick = e => { const o = e.target.closest('[data-open]'); if(o) openModal(o.dataset.open); };
+
+  const A = G.about;
+  $('aboutIn').innerHTML = `<div class="eyebrow">ABOUT</div><h2>${esc(A.title)}</h2><p class="lead">${esc(A.lead)}</p>
+    <div class="astats">${A.stats.map(x => `<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>
+    <div class="ablocks">${A.blocks.map(b => `<article><h4>${esc(b.h)}</h4><p>${esc(b.p)}</p></article>`).join('')}</div>${src}`;
+}
+
+/* 五大系統：五行圓環圖（相生＝外圈順時針，相剋＝內部五角星） */
+const FIVE = {sel: 0, mode: 'both'};
+function renderFive(){
+  const F = window.SR_FIVE, N = F.items.length, R = 36, NR = 12;
+  const col = {土:['#e3c777','#4a3a10'], 金:['#eceeeb','#3d4543'], 水:['#55616d','#ffffff'], 木:['#6fae8d','#10331f'], 火:['#b9564d','#ffffff']};
+  const rad = d => d * Math.PI / 180, deg = i => -90 + 72 * i;
+  const at = d => [50 + R * Math.cos(rad(d)), 50 + R * Math.sin(rad(d))];
+  const f = n => n.toFixed(2);
+  const gen = F.items.map((_, i) => {
+    const [x1, y1] = at(deg(i) + 23), [x2, y2] = at(deg(i + 1) - 23);
+    return `<path d="M${f(x1)} ${f(y1)}A${R} ${R} 0 0 1 ${f(x2)} ${f(y2)}" marker-end="url(#ag)"/>`;
+  }).join('');
+  const ctl = F.items.map((_, i) => {
+    const [ax, ay] = at(deg(i)), [bx, by] = at(deg(i + 2));
+    const L = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / L, uy = (by - ay) / L;
+    return `<path d="M${f(ax + ux * (NR + 2))} ${f(ay + uy * (NR + 2))}L${f(bx - ux * (NR + 4))} ${f(by - uy * (NR + 4))}" marker-end="url(#ac)"/>`;
+  }).join('');
+  const nodes = F.items.map((it, i) => {
+    const [x, y] = at(deg(i)), c = col[it.el];
+    return `<button class="fnode${i === FIVE.sel ? ' on' : ''}" data-i="${i}" style="left:${f(x)}%;top:${f(y)}%;background:${c[0]};color:${c[1]}" aria-label="${esc(it.name)}，${esc(it.el)}">
+      <b class="e">${it.el}</b><span class="n">${esc(it.name)}</span><span class="sy">${esc(it.sys)}</span></button>`;
+  }).join('');
+  const it = F.items[FIVE.sel], nm = k => `${F.items[(FIVE.sel + k + N) % N].name}（${F.items[(FIVE.sel + k + N) % N].el}）`;
+  const seg = (m, t) => `<button class="seg${FIVE.mode === m ? ' on' : ''}" data-m="${m}">${t}</button>`;
+  const QF = window.SR_GUIDE.quoteFood;
+  $('fiveIn').innerHTML = `<div class="eyebrow">BALANCE</div><h2>${esc(F.title)}</h2>
+    <blockquote class="quote sm"><p>${esc(QF.t)}</p><cite>— ${esc(QF.by)}</cite></blockquote>
+    <p class="lead">${esc(F.lead)}</p>
+    <div class="fwrap">
+      <div class="fleft">
+        <div class="segs" role="group" aria-label="顯示關係">${seg('gen', '相生')}${seg('ctl', '相剋')}${seg('both', '兩者')}</div>
+        <div class="fdia" data-mode="${FIVE.mode}">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <marker id="ag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#3f8a6a"/></marker>
+              <marker id="ac" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b9564d"/></marker>
+            </defs>
+            <circle cx="50" cy="50" r="${R}" fill="none" stroke="#cfdcd2" stroke-width=".35" stroke-dasharray="1 1.6"/>
+            <g class="gen" fill="none" stroke="#3f8a6a" stroke-width=".9" stroke-linecap="round">${gen}</g>
+            <g class="ctl" fill="none" stroke="#b9564d" stroke-width=".55" stroke-dasharray="2 1.6" stroke-linecap="round" opacity=".85">${ctl}</g>
+            <circle cx="50" cy="50" r="9.4" fill="#fff" stroke="#3a4046" stroke-width=".5"/>
+            <path d="M50 41A9 9 0 0 0 50 59A4.5 4.5 0 0 1 50 50A4.5 4.5 0 0 0 50 41Z" fill="#3a4046"/>
+            <circle cx="50" cy="45.5" r="1.4" fill="#fff"/><circle cx="50" cy="54.5" r="1.4" fill="#3a4046"/>
+          </svg>${nodes}
+        </div>
+        <div class="legend"><span class="lg"><i></i>相生：滋養、促進</span><span class="lc"><i></i>相剋：制衡、調節</span></div>
+      </div>
+      <div class="fpanel">
+        <div class="ftitle"><span class="fel" style="background:${col[it.el][0]};color:${col[it.el][1]}">${it.el}</span><div><h3>${esc(it.name)}</h3><p>${esc(it.sys)}（${esc(it.hint)}）</p></div></div>
+        <dl>
+          <dt>相關器官</dt><dd>${esc(it.organs)}</dd>
+          <dt>情志</dt><dd>${esc(it.emo)}</dd>
+          <dt>特色</dt><dd>${esc(it.note)}</dd>
+          <dt>相生</dt><dd>${esc(it.name)} 滋養 <b>${nm(1)}</b>；由 <b>${nm(-1)}</b> 滋養</dd>
+          <dt>相剋</dt><dd>${esc(it.name)} 制衡 <b>${nm(2)}</b>；受 <b>${nm(-2)}</b> 制衡</dd>
+        </dl>
+        <div class="fbtns"><button class="fbtn" data-open="${it.id}">查看${esc(it.name)}產品</button><button class="fbtn ghost" data-open="2000129">看五寶（五系統合一）</button></div>
+      </div>
+    </div>
+    <div class="fnote"><span>${esc(F.gen)}</span><span>${esc(F.ctl)}</span></div>
+    <div class="fnote"><span>${esc(F.note)}</span></div>
+    <div class="fsteps">${F.steps.map((s, k) => `<span>${k+1}. ${esc(s)}</span>`).join('')}</div>`;
+}
+$('fiveIn').onclick = e => {
+  const n = e.target.closest('.fnode'), m = e.target.closest('.seg'), o = e.target.closest('[data-open]');
+  if(n){ FIVE.sel = +n.dataset.i; renderFive(); }
+  else if(m){ FIVE.mode = m.dataset.m; renderFive(); }
+  else if(o) openModal(o.dataset.open);
+};
+
+/* 成分小百科：用關鍵字（長的優先）比對成分，回傳說明條目 */
+const GLOSS_ALIASES = window.SR_GLOSS.flatMap((g, i) => g[1].map(a => ({a, i}))).sort((x, y) => y.a.length - x.a.length);
+function glossFor(texts){
+  const seen = new Set(), out = [];
+  texts.forEach(t => {
+    let rest = t; const hits = [];
+    GLOSS_ALIASES.forEach(({a, i}) => {
+      let pos = rest.indexOf(a);
+      while(pos >= 0){
+        hits.push({pos, i});
+        rest = rest.slice(0, pos) + '\u0000'.repeat(a.length) + rest.slice(pos + a.length);
+        pos = rest.indexOf(a);
+      }
+    });
+    hits.sort((x, y) => x.pos - y.pos).forEach(h => { if(!seen.has(h.i)){ seen.add(h.i); out.push(window.SR_GLOSS[h.i]); } });
+  });
+  return out;
+}
+function splitTerms(s){
+  const out = []; let cur = '', depth = 0;
+  for(const ch of s){
+    if('（('.includes(ch)) depth++;
+    if('）)'.includes(ch)) depth--;
+    if(depth === 0 && '、,，'.includes(ch)){ out.push(cur); cur = ''; } else cur += ch;
+  }
+  out.push(cur);
+  return out.map(x => x.trim()).filter(Boolean);
+}
+function ingHtml(p, c){
+  const b = window.SR_BOOK[p.id];
+  const terms = [...c.ingredients, ...(b && b.ing ? splitTerms(b.ing) : [])];
+  const gl = glossFor(terms);
+  if(!c.ingredients.length && !gl.length) return '';
+  return `<div class="sec"><h3>主要成分</h3>
+    ${c.ingredients.length ? `<div class="ing">${c.ingredients.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
+    ${gl.length ? `<details class="gloss" open><summary>成分小百科：這些成分是什麼？（${gl.length} 項）</summary>
+      <dl>${gl.map(g => `<dt>${esc(g[0])}</dt><dd>${esc(g[2])}</dd>`).join('')}</dl>
+      <p class="gnote">以上為一般成分知識的白話整理，並非官方說法，也不代表產品具有特定功效；實際作用與使用請以官網與專業意見為準。</p></details>` : ''}</div>`;
+}
+
+function bookHtml(p, v){
+  const b = window.SR_BOOK[p.id]; if(!b) return '';
+  const list = (t, a, cls = '') => a && a.length ? `<h4>${t}</h4><ol class="${cls}">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : '';
+  const sys = b.sys && typeof b.sys === 'object' ? `<span class="elchip">五行：${esc(b.sys.el)}　${esc(b.sys.name)}　${esc(b.sys.organs)}</span>` : (b.sys ? `<span class="elchip">${esc(b.sys)}</span>` : '');
+  const cmp = b.cmp ? `<h4>${esc(b.cmp.title)}</h4><div class="cmpwrap"><table class="cmp2"><thead><tr>${b.cmp.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>
+    ${b.cmp.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
+  return `<div class="book"><div class="book-h"><b>萬象平衡導讀手冊</b><span class="lock">內部學習參考，請勿對外分享</span></div>
+    <div class="book-g">${esc(b.group)}${b.tag ? '｜' + esc(b.tag) : ''}</div>${sys}
+    ${b.ing ? `<h4>主要成分（手冊）</h4><div class="ing">${splitTerms(b.ing).map(x=>`<span>${esc(x)}</span>`).join('')}</div>` : ''}
+    ${list('功能說明', b.fn)}${list('用法', b.use)}${list('搭配建議', b.combo)}${list('小提示', b.tip, 'tips')}${list('獎項與認證', b.award, 'tips')}${cmp}</div>`;
+}
+
+function update(){ renderFilters(); renderGrid(); }
+$('grid').onclick = e => { const c = e.target.closest('.card'); if(c) openModal(c.dataset.id); };
+
+/* modal */
+let cur = null;
+function openModal(id, vi){
+  const p = byId(id); if(!p) return;
+  cur = {p, vi: vi ?? p.defaultVariant, img: 0};
+  drawModal();
+  $('mask').classList.add('show'); document.body.style.overflow = 'hidden';
+  $('mask').scrollTop = 0;
+  history.replaceState(null, '', '#p=' + id);
+}
+function closeModal(){
+  $('mask').classList.remove('show'); document.body.style.overflow = '';
+  history.replaceState(null, '', location.pathname + location.search + '#' + PAGE);
+}
+function drawModal(){
+  const {p, vi, img} = cur, v = p.variants[vi], c = content(p, v);
+  const cat = M.cats[p.cat].name;
+  const variants = p.variants.length > 1 ? `
+    <div class="lbl">規格／口味（共 ${p.variants.length} 種）</div>
+    <div class="vars">${p.variants.map((x, i) => `<button class="${i===vi?'on':''}" data-v="${i}">${esc(x.label)}<small>${fmt(x.price)}</small></button>`).join('')}</div>` : '';
+  const imgs = v.imgs;
+  $('modal').dataset.cat = p.cat;
+  $('modal').innerHTML = `
+    <div class="m-top">
+      <div class="gal"><div class="big${BLEED.has(imgs[img] || imgs[0]) ? ' bleed' : ''}"><img src="${esc(imgs[img] || imgs[0])}" alt="${esc(p.name)}"></div>
+        ${imgs.length > 1 ? `<div class="thumbs">${imgs.map((u,i)=>`<button class="${i===img?'on':''}" data-i="${i}"><img src="${esc(u)}" alt=""></button>`).join('')}</div>` : ''}</div>
+      <div class="info">
+        <div class="crumb">${esc(cat)} / ${esc(p.subs.join('・'))}</div>
+        <h2>${esc(p.name)}</h2>
+        <div class="tag">${esc(c.tagline)}</div>
+        <div class="pricebox"><div class="pgrid"><div class="p1"><small>定價</small><b>${fmt(v.price)}</b></div>${v.member ? `<div class="p2"><small>貴賓顧客價</small><b>${fmt(v.member)}</b></div>` : ''}${v.ibo ? `<div class="p2"><small>IBO 價</small><b>${fmt(v.ibo)}</b></div>` : ''}${v.qv ? `<div class="p2 qv"><small>QV</small><b>${v.qv}</b></div>` : ''}</div>
+          <div class="sku">${v.label ? esc(v.label) + '　·　' : ''}SKU ${esc(v.sku)}</div></div>
+        ${variants}
+        ${p.needs.length ? `<div class="lbl">健康需求</div><div class="tags">${p.needs.map(n=>`<span>${esc(n)}</span>`).join('')}</div>` : ''}
+        <a class="official" target="_blank" rel="noopener" href="https://tw.sunrider.com/shop/products/${esc(v.sku)}">到官網查看此產品 →</a>
+      </div>
+    </div>
+    ${c.desc ? `<div class="sec"><h3>產品說明</h3><p>${esc(c.desc)}</p></div>` : ''}
+    ${c.includes.length ? `<div class="sec"><h3>套組內容</h3><ul class="feat">${c.includes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+    ${c.features.length ? `<div class="sec"><h3>功效與特色</h3><ul class="feat">${c.features.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+    ${ingHtml(p, c)}
+    ${c.usage.length ? `<div class="sec"><h3>建議使用方法</h3><div class="use">${c.usage.map(x=>`<p>${esc(x)}</p>`).join('')}</div></div>` : ''}
+    ${bookHtml(p, v)}
+    <div class="note">以上內容摘自官網，非醫療宣稱；實際價格、規格與庫存以官網為準。</div>`;
+}
+$('modal').onclick = e => {
+  const vb = e.target.closest('[data-v]'); if(vb){ cur.vi = +vb.dataset.v; cur.img = 0; drawModal(); return; }
+  const tb = e.target.closest('[data-i]'); if(tb){ cur.img = +tb.dataset.i; drawModal(); }
+};
+$('mask').onclick = e => { if(e.target === $('mask') || e.target.closest('[data-close]')) closeModal(); };
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+
+const tt = $('totop');
+addEventListener('scroll', () => tt.classList.toggle('show', scrollY > 400), {passive:true});
+tt.onclick = () => scrollTo({top:0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+
+
+const PAGES = ['shop', 'philo', 'combo', 'about'];
+let PAGE = 'shop';
+function showPage(pg, scroll){
+  if(!PAGES.includes(pg)) return;
+  PAGE = pg;
+  document.body.dataset.page = pg;
+  document.querySelectorAll('[data-nav]').forEach(a => { const on = a.dataset.nav === pg; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+  if(scroll) scrollTo({top:0, behavior:'auto'});
+}
+function routeFromHash(scroll){
+  const h = location.hash.slice(1);
+  if(PAGES.includes(h)) showPage(h, scroll);
+  else if(!document.body.dataset.page) showPage('shop');
+}
+addEventListener('hashchange', () => routeFromHash(true));
+$('q').addEventListener('input', () => { if(PAGE !== 'shop' && $('q').value.trim()){ showPage('shop', true); history.replaceState(null, '', '#shop'); } });
+routeFromHash(false);
+renderStatic(); renderFive(); renderGuide(); update();
+const m = location.hash.match(/#p=(\w+)/); if(m) openModal(m[1]);
+</script>
+</body>
+</html>
