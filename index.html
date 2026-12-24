@@ -731,6 +731,35 @@ footer{font-size:16px}
 .sbtn .sw{position:relative;display:inline-block}
 .sbtn .sw:after{content:"";position:absolute;left:2px;right:28px;bottom:7px;border-bottom:1.5px dashed var(--green);pointer-events:none}
 @media(max-width:700px){.mrow{display:flex}.sbtn{flex:none}.sbtn select{flex:none;width:auto}}
+/* 手機：先看產品介紹，價格與規格放在介紹之後 */
+@media(max-width:700px){
+  .modal{display:flex;flex-direction:column}
+  .m-top,.info{display:contents}
+  .modal>*,.pbk{order:3}
+  .gal,.info>.crumb,.info>h2,.info>.tag,.info>.nds,.modal>.sec.mi{order:0}
+  .info>*{padding-left:18px;padding-right:18px}
+  .info>.nds{order:1}
+  .modal>.sec.mi{order:2}
+  .info>.pbk{order:3;margin-top:22px}
+  .info>.pbk .pricebox{margin-top:0}
+  .info>.pbk:before{content:"價格與規格";display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700;letter-spacing:.14em;margin-bottom:12px}
+  .info>.pbk:before{background:linear-gradient(var(--green),var(--green)) 0 50%/6px 20px no-repeat;padding-left:18px}
+  .modal>.sec:not(.mi),.modal>.note{order:4}
+}
+/* 口味切換（同規格同價的口味合併後使用） */
+.flv{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.flv span{font-size:15px;color:var(--mut);margin-right:2px}
+.flv button{min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:16px;color:var(--ink)}
+.flv button:hover{border-color:var(--green)}
+.flv button.on{background:var(--green-lt);border-color:var(--green);color:var(--green-dk);font-weight:700}
+/* 規格／口味選擇列 */
+.vsel{margin-top:16px;display:grid;gap:10px}
+.vsel .flv{margin-top:0;align-items:flex-start}
+.vsel .flv span{min-width:2.8em;padding-top:8px;white-space:nowrap}
+.vsel .flv button{height:auto;min-height:40px;padding:6px 16px;border-radius:14px;text-align:left;line-height:1.4}
+/* 規格／口味選中：細紅框＋粉底，字不加粗 */
+.flv button.on,.vsel .flv button.on{background:var(--moss-lt);border-color:var(--moss);color:var(--moss-dk);font-weight:400}
+.flv button:hover{border-color:var(--moss)}
 </style></head>
 <body>
 <header class="top"><div class="top-in">
@@ -1081,9 +1110,18 @@ function closeModal(){
 function drawModal(){
   const {p, vi, img} = cur, v = p.variants[vi], c = content(p, v);
   const cat = M.cats[p.cat].name;
-  const variants = p.variants.length > 1 ? `
-    <div class="lbl">規格／口味（共 ${p.variants.length} 種）</div>
-    <div class="vars">${p.variants.map((x, i) => `<button class="${i===vi?'on':''}" data-v="${i}">${esc(x.label)}<small>${fmt(x.price)}</small></button>`).join('')}</div>` : '';
+  // 規格與口味分成兩排選擇：先選規格，再選該規格有的口味；價格只顯示在上方價格區
+  const parse = x => { const m = !x.type && x.label.match(/^(\S+?)\s*(?:-\s*|\s+)(.+)$/); return m ? {fl: m[1], spec: m[2]} : {fl: '', spec: x.label}; };
+  const info = p.variants.map(parse);
+  const specs = [...new Set(info.map(i => i.spec))];
+  const flavors = p.variants.map((x, i) => i).filter(i => info[i].spec === info[vi].spec && info[i].fl);
+  const specRow = specs.length > 1 ? `<div class="flv"><span>規格</span>${specs.map(sp => {
+    const idx = p.variants.map((x, i) => i).filter(i => info[i].spec === sp);
+    const t = idx.find(i => info[i].fl === info[vi].fl) ?? idx[0];
+    const solo = idx.length === 1 && info[idx[0]].fl ? info[idx[0]].fl + '‧' : '';
+    return `<button class="${sp === info[vi].spec ? 'on' : ''}" data-v="${t}">${esc(solo + sp)}</button>`; }).join('')}</div>` : '';
+  const flvRow = flavors.length > 1 ? `<div class="flv"><span>口味</span>${flavors.map(i => `<button class="${i === vi ? 'on' : ''}" data-v="${i}">${esc(info[i].fl)}</button>`).join('')}</div>` : '';
+  const variants = (specRow || flvRow) ? `<div class="vsel">${specRow}${flvRow}</div>` : '';
   const imgs = v.imgs;
   $('modal').dataset.cat = p.cat;
   $('modal').innerHTML = `
@@ -1094,16 +1132,16 @@ function drawModal(){
         <div class="crumb">${esc(cat)} / ${esc(p.subs.join('・'))}</div>
         <h2>${esc(p.name)}</h2>
         <div class="tag">${esc(c.tagline)}</div>
-        <div class="pricebox"><div class="pgrid"><div class="p1"><small>定價</small><b>${fmt(v.price)}</b></div>${v.member ? `<div class="p2"><small>貴賓顧客價</small><b>${fmt(v.member)}</b></div>` : ''}${v.ibo ? `<div class="p2"><small>IBO 價</small><b>${fmt(v.ibo)}</b></div>` : ''}${v.qv ? `<div class="p2 qv"><small>QV</small><b>${v.qv}</b></div>` : ''}</div>
+        <div class="pbk"><div class="pricebox"><div class="pgrid"><div class="p1"><small>定價</small><b>${fmt(v.price)}</b></div>${v.member ? `<div class="p2"><small>貴賓顧客價</small><b>${fmt(v.member)}</b></div>` : ''}${v.ibo ? `<div class="p2"><small>IBO 價</small><b>${fmt(v.ibo)}</b></div>` : ''}${v.qv ? `<div class="p2 qv"><small>QV</small><b>${v.qv}</b></div>` : ''}</div>
           <div class="sku">${v.label ? esc(v.label) + '　·　' : ''}SKU ${esc(v.sku)}</div></div>
         ${variants}
-        ${p.needs.length ? `<div class="lbl">健康需求</div><div class="tags">${p.needs.map(n=>`<span>${esc(n)}</span>`).join('')}</div>` : ''}
-        <a class="official" target="_blank" rel="noopener" href="https://tw.sunrider.com/shop/products/${esc(v.sku)}">到官網查看此產品 →</a>
+        <a class="official" target="_blank" rel="noopener" href="https://tw.sunrider.com/shop/products/${esc(v.sku)}">到官網查看此產品 →</a></div>
+        ${p.needs.length ? `<div class="nds"><div class="lbl">健康需求</div><div class="tags">${p.needs.map(n=>`<span>${esc(n)}</span>`).join('')}</div></div>` : ''}
       </div>
     </div>
-    ${c.desc ? `<div class="sec"><h3>產品說明</h3><p>${esc(c.desc)}</p></div>` : ''}
-    ${c.includes.length ? `<div class="sec"><h3>套組內容</h3><ul class="feat">${c.includes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
-    ${c.features.length ? `<div class="sec"><h3>功效與特色</h3><ul class="feat">${c.features.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+    ${c.desc ? `<div class="sec mi"><h3>產品說明</h3><p>${esc(c.desc)}</p></div>` : ''}
+    ${c.includes.length ? `<div class="sec mi"><h3>套組內容</h3><ul class="feat">${c.includes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+    ${c.features.length ? `<div class="sec mi"><h3>功效與特色</h3><ul class="feat">${c.features.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
     ${ingHtml(p, c)}
     ${c.usage.length ? `<div class="sec"><h3>建議使用方法</h3><div class="use">${c.usage.map(x=>`<p>${esc(x)}</p>`).join('')}</div></div>` : ''}
     ${bookHtml(p, v)}
