@@ -655,19 +655,21 @@ footer{font-size:16px}
   .ttl .stats{font-size:15px}
   .ttl .desc{display:none}
   .fbar{margin:10px 0 4px}
-  .fcats{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--gut) * -1);padding:0 var(--gut) 2px;scrollbar-width:none}
-  .fcats::-webkit-scrollbar{display:none}
-  .fcats .cat{flex:none;min-height:46px;padding:0 16px;font-size:17px}
+  .fcats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;border:0;padding:0}
+  .fcats .cat,.fcats .cat:hover{min-height:58px;padding:6px 2px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);font-size:17px;font-weight:600;letter-spacing:0;color:var(--ink);justify-content:center;text-align:center;line-height:1.25}
+  .fcats .cat,.fcats .cat:nth-child(n){grid-column:auto}
+  .fcats .cat{white-space:normal}
+  .fcats .cat .nm{display:block;width:2em;white-space:normal;word-break:break-all}
+  .fcats .cat small{display:none}
+  .fcats .cat.on,.fcats .cat.on:hover{background:var(--green-dk);border-color:var(--green-dk);color:#fff;font-weight:700;box-shadow:none}
   .ftags{display:none!important}
   .mrow[data-has="1"]{display:flex;gap:8px;margin-top:10px}
   .mrow{display:flex;gap:8px;margin-top:10px}
   .mrow[data-has=""] .sbtn{display:none}
   .mrow>*{min-width:0;min-height:46px}
-  .sbtn{flex:3}#sortM{flex:2}
+  .sbtn{flex:1}
   .sbtn{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
   .sbtn b{color:var(--green-dk)}
-  #sortM{display:block;font-size:16px}
-  #sort{display:none}
 }
 /* 品牌頁：去掉突兀的圓角色塊；各分頁加入裝飾，且不被線條或內容壓住 */
 .aboutband{margin-top:0;background:none;border-radius:0;padding:72px 0 80px}
@@ -701,6 +703,21 @@ footer{font-size:16px}
 .deco.d-c{top:-10px;width:min(820px,70vw)}
 @media(max-width:900px){.deco,.shop>.deco,.sect>.deco,.aboutband>.deco,.deco.d-c{width:520px;right:-170px;opacity:.5}.deco.d-b{left:-200px;right:auto}}
 @media(max-width:700px){.deco,.shop>.deco,.sect>.deco,.aboutband>.deco,.deco.d-c{display:block;width:380px;top:0;right:-150px;opacity:.45}.deco.d-b{left:-170px;right:auto}}
+/* 子分類視窗：標題小、選項大 */
+.sheet h2{font-size:14px;font-weight:500;color:var(--mut);letter-spacing:.1em;margin-bottom:4px}
+.srow button{min-height:58px;font-size:19px}
+/* 排序：無框，與「共 xx 款產品」同列靠右 */
+#sort{border:0;background-color:transparent;border-radius:0;min-height:40px;padding:4px 24px 4px 4px;background-position:right 4px center;font-weight:500;color:var(--ink);text-align:left}
+#sort option{text-align:left;color:#222}
+#sort:hover,#sort:focus{border:0;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px){.tools{flex-wrap:nowrap}#sort{font-size:16px}}
+@media(max-width:700px){
+  .mrow{margin-top:6px}
+  .sbtn{border:0;background:none;border-radius:0;padding:0 2px;min-height:40px;font-size:16px;font-weight:500;color:var(--mut)}
+  .sbtn b{color:var(--green-dk);font-weight:700;border-bottom:1.5px dashed var(--green)}
+}
+/* 子分類按鈕的箭頭與排序一致 */
+.sbtn:after{content:"";display:inline-block;width:14px;height:9px;margin-left:8px;vertical-align:middle;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none' stroke='%232f6f55' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5'/%3E%3C/svg%3E") no-repeat center/14px 9px}
 </style></head>
 <body>
 <header class="top"><div class="top-in">
@@ -788,7 +805,7 @@ const pic = id => dv(byId(id)).imgs[0];
 function renderStatic(){
   const nv = P.reduce((a, p) => a + p.variants.length, 0);
   $('stats').textContent = `${P.length} 款產品・${nv} 種規格口味`;
-  $('cats').innerHTML = [{k:'all', name:'全部'}, ...CATS].map(c => `<button class="cat" data-c="${c.k}">${esc(c.name)} <small>${P.filter(p => inCat(p, c.k)).length}</small></button>`).join('');
+  $('cats').innerHTML = [{k:'all', name:'全部'}, ...CATS].map(c => `<button class="cat" data-c="${c.k}"><span class="nm">${esc(c.name)}</span> <small>${P.filter(p => inCat(p, c.k)).length}</small></button>`).join('');
   $('cats').onclick = e => {
     const b = e.target.closest('.cat'); if(!b) return;
     state.cat = b.dataset.c; state.sub = 'all'; state.need = 'all'; update();
@@ -813,7 +830,7 @@ function renderFilters(){
   $('mrow').dataset.has = i ? '1' : '';
   $('tags').innerHTML = i ? ['all', ...i.list].map(x => `<button class="${state[i.key]===x?'on':''}" data-v="${esc(x)}">${x==='all'?'全部':esc(x)}</button>`).join('') : '';
   if(i){
-    $('subBtn').innerHTML = `${i.title}：<b>${state[i.key]==='all'?'全部':esc(state[i.key])}</b> ▾`;
+    $('subBtn').innerHTML = `${i.title}：<b>${state[i.key]==='all'?'全部':esc(state[i.key])}</b>`;
     $('sheetT').textContent = i.title;
     $('sheetRow').innerHTML = ['all', ...i.list].map(x => `<button class="${state[i.key]===x?'on':''}" data-v="${esc(x)}">${x==='all'?'全部':esc(x)}</button>`).join('');
   }
