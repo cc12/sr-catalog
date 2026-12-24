@@ -760,6 +760,24 @@ footer{font-size:16px}
 /* 規格／口味選中：細紅框＋粉底，字不加粗 */
 .flv button.on,.vsel .flv button.on{background:var(--moss-lt);border-color:var(--moss);color:var(--moss-dk);font-weight:400}
 .flv button:hover{border-color:var(--moss)}
+/* 成分膠囊與說明對話框 */
+.ing{position:relative}
+.ing .ingc{background:var(--green-lt);color:var(--green-dk);border:1.5px solid rgba(47,111,85,.3);border-radius:999px;padding:2px 16px;font-size:15px;cursor:pointer;line-height:1.7}
+.ing .ingc:hover{border-color:var(--green)}
+.ing .ingc.on{background:var(--green-dk);border-color:var(--green-dk);color:#fff}
+.book .ing .ingc{background:var(--card)}
+.book .ing .ingc.on{background:var(--green-dk)}
+.ghint{margin:8px 0 0;font-size:14px;color:var(--mut)}
+.gpop{position:absolute;z-index:6;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px 12px;box-shadow:0 14px 34px rgba(30,60,45,.22)}
+.gpop:before{content:"";position:absolute;top:-8px;left:calc(var(--ax) - 8px);width:14px;height:14px;background:#fff;border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+.gpop-x{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:var(--stone);color:var(--mut);font-size:16px;line-height:1}
+.gpop-x:hover{background:var(--green-lt);color:var(--green-dk)}
+.gpop .gi{padding-right:34px}
+.gpop .gi+.gi{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.gpop b{display:block;font-size:17px;color:var(--green-dk)}
+.gpop p{margin:4px 0 0;font-size:16px;line-height:1.7;color:var(--ink)}
+.gpop small{display:block;margin-top:10px;font-size:14px;color:var(--mut)}
+@media(max-width:700px){.ing .ingc{font-size:17px}.gpop p{font-size:17px}.gpop b{font-size:18px}}
 </style></head>
 <body>
 <header class="top"><div class="top-in">
@@ -1066,17 +1084,45 @@ function splitTerms(s){
   out.push(cur);
   return out.map(x => x.trim()).filter(Boolean);
 }
-function ingHtml(p, c){
-  const b = window.SR_BOOK[p.id];
-  const terms = [...c.ingredients, ...(b && b.ing ? splitTerms(b.ing) : [])];
-  const gl = glossFor(terms);
-  if(!c.ingredients.length && !gl.length) return '';
-  return `<div class="sec"><h3>主要成分</h3>
-    ${c.ingredients.length ? `<div class="ing">${c.ingredients.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
-    ${gl.length ? `<details class="gloss" open><summary>成分小百科：這些成分是什麼？（${gl.length} 項）</summary>
-      <dl>${gl.map(g => `<dt>${esc(g[0])}</dt><dd>${esc(g[2])}</dd>`).join('')}</dl>
-      <p class="gnote">以上為一般成分知識的白話整理，並非官方說法，也不代表產品具有特定功效；實際作用與使用請以官網與專業意見為準。</p></details>` : ''}</div>`;
+// 成分膠囊：有小百科說明的可點，點了在膠囊下方跳出說明對話框
+function chipsHtml(list){
+  const any = [];
+  const html = list.map(x => {
+    const hit = [...new Set(glossFor([x]).map(g => window.SR_GLOSS.indexOf(g)))];
+    if(!hit.length) return `<span>${esc(x)}</span>`;
+    any.push(1);
+    return `<button type="button" class="ingc" data-g="${hit.join(',')}">${esc(x)}</button>`;
+  }).join('');
+  return `<div class="ing">${html}</div>` + (any.length ? '<p class="ghint">點成分名稱可看白話說明</p>' : '');
 }
+function ingHtml(p, c){
+  if(!c.ingredients.length) return '';
+  return `<div class="sec"><h3>主要成分</h3>${chipsHtml(c.ingredients)}</div>`;
+}
+function closeGpop(){ document.querySelectorAll('.gpop').forEach(e => e.remove()); document.querySelectorAll('.ingc.on').forEach(e => e.classList.remove('on')); }
+$('modal').addEventListener('click', e => {
+  const x = e.target.closest('.gpop-x'); if(x){ closeGpop(); return; }
+  const chip = e.target.closest('.ingc');
+  if(!chip){ if(!e.target.closest('.gpop')) closeGpop(); return; }
+  const wasOn = chip.classList.contains('on');
+  closeGpop(); if(wasOn) return;
+  const box = chip.parentElement;
+  const items = chip.dataset.g.split(',').map(i => window.SR_GLOSS[+i]);
+  const pop = document.createElement('div');
+  pop.className = 'gpop'; pop.setAttribute('role', 'dialog');
+  pop.innerHTML = `<button type="button" class="gpop-x" aria-label="關閉">✕</button>` +
+    items.map(g => `<div class="gi"><b>${esc(g[0])}</b><p>${esc(g[2])}</p></div>`).join('') +
+    `<small>一般成分知識的白話整理，非官方說法，也不代表產品具有特定功效。</small>`;
+  box.appendChild(pop);
+  chip.classList.add('on');
+  const bw = box.clientWidth, w = Math.min(440, bw);
+  pop.style.width = w + 'px';
+  const cx = chip.offsetLeft + chip.offsetWidth / 2;
+  const left = Math.max(0, Math.min(cx - w / 2, bw - w));
+  pop.style.left = left + 'px';
+  pop.style.top = (chip.offsetTop + chip.offsetHeight + 12) + 'px';
+  pop.style.setProperty('--ax', Math.max(18, Math.min(cx - left, w - 18)) + 'px');
+});
 
 function bookHtml(p, v){
   const b = window.SR_BOOK[p.id]; if(!b) return '';
@@ -1086,7 +1132,7 @@ function bookHtml(p, v){
     ${b.cmp.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
   return `<div class="book"><div class="book-h"><b>萬象平衡導讀手冊</b><span class="lock">內部學習參考，請勿對外分享</span></div>
     <div class="book-g">${esc(b.group)}${b.tag ? '｜' + esc(b.tag) : ''}</div>${sys}
-    ${b.ing ? `<h4>主要成分（手冊）</h4><div class="ing">${splitTerms(b.ing).map(x=>`<span>${esc(x)}</span>`).join('')}</div>` : ''}
+    ${b.ing ? `<h4>主要成分（手冊）</h4>${chipsHtml(splitTerms(b.ing))}` : ''}
     ${list('功能說明', b.fn)}${list('用法', b.use)}${list('搭配建議', b.combo)}${list('小提示', b.tip, 'tips')}${list('獎項與認證', b.award, 'tips')}${cmp}</div>`;
 }
 
