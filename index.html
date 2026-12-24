@@ -718,6 +718,19 @@ footer{font-size:16px}
 }
 /* 子分類按鈕的箭頭與排序一致 */
 .sbtn:after{content:"";display:inline-block;width:14px;height:9px;margin-left:8px;vertical-align:middle;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none' stroke='%232f6f55' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5'/%3E%3C/svg%3E") no-repeat center/14px 9px}
+/* 手機子分類：原生下拉，外觀與排序一致 */
+.sbtn{position:relative;display:inline-flex;align-items:center;border:0;background:none;padding:0}
+.sbtn:after{content:none}
+.sbtn #subLbl{color:var(--mut);white-space:nowrap}
+.sbtn select{border:0;background-color:transparent;border-radius:0;min-height:40px;padding:4px 24px 4px 2px;background-position:right 4px center;font-size:16px;font-weight:500;color:var(--ink);max-width:62vw}
+.sbtn select:hover,.sbtn select:focus{border:0;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px){.sbtn{flex:none;font-size:16px;color:var(--mut)}}
+/* 子分類：線只在文字底下，不含箭頭 */
+.sbtn{border-bottom:0!important}
+.sbtn #subLbl{text-decoration:none!important}
+.sbtn select,.sbtn select:hover,.sbtn select:focus{text-decoration:underline!important;text-underline-offset:5px;text-decoration-thickness:1.5px;text-decoration-color:var(--green)}
+.sbtn select,.sbtn select:hover,.sbtn select:focus{border:0!important}
+@media(max-width:700px){.mrow{display:flex}.sbtn{flex:none}.sbtn select{flex:none;width:auto}}
 </style></head>
 <body>
 <header class="top"><div class="top-in">
@@ -742,7 +755,7 @@ footer{font-size:16px}
   <div class="fbar">
     <div class="fcats" id="cats"></div>
     <div class="ftags" id="tags"></div>
-    <div class="mrow" id="mrow"><button type="button" class="sbtn" id="subBtn"></button><select id="sortM" aria-label="排序"></select></div>
+    <div class="mrow" id="mrow"><label class="sbtn" id="subBtn"><span id="subLbl"></span><select id="subSel" aria-label="子分類"></select></label><select id="sortM" aria-label="排序"></select></div>
   </div>
   <div class="tools">
     <span class="count" id="count"></span>
@@ -757,7 +770,6 @@ footer{font-size:16px}
   <div class="grid" id="grid"></div>
 </div></main>
 
-<div class="shade" id="shade"><div class="sheet"><h2 id="sheetT"></h2><div class="srow" id="sheetRow"></div></div></div>
 
 <section class="sect" id="philo" data-pg="philo"><div class="deco d-a" aria-hidden="true"><svg viewBox="0 0 260 200"><circle class="rip r1" cx="130" cy="120" r="34" fill="none" stroke="#5aa17f" stroke-width="2" opacity=".35"/><circle class="rip r2" cx="130" cy="120" r="58" fill="none" stroke="#5aa17f" stroke-width="2" opacity=".25"/><circle class="rip r3" cx="130" cy="120" r="82" fill="none" stroke="#a8cf9c" stroke-width="2" opacity=".35"/><path d="M130 176V104" stroke="#5aa17f" stroke-width="4" stroke-linecap="round" opacity=".55"/><path class="l1" d="M130 118C96 118 82 92 86 70C118 70 134 92 130 118Z" fill="#5aa17f" opacity=".45"/><path class="l2" d="M130 104C160 104 176 82 172 58C142 58 126 80 130 104Z" fill="#a8cf9c" opacity=".7"/><circle class="sun" cx="214" cy="34" r="16" fill="#f1d27c" opacity=".7"/></svg></div><div class="wrap" id="philoIn"></div></section>
 
@@ -819,7 +831,17 @@ function subInfo(){
   if(['herbal','beauty','daily'].includes(state.cat)) return {title:'子分類', list:M.subs[state.cat], key:'sub'};
   return null;
 }
-function pickSub(v){ const i = subInfo(); if(!i) return; state[i.key] = v; $('shade').classList.remove('open'); update(); }
+// 下拉寬度依目前選中的文字縮放，箭頭才會貼近文字
+function fitSel(sel){
+  if(!sel || !sel.options.length) return;
+  const m = document.createElement('span'), cs = getComputedStyle(sel);
+  m.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font:${cs.font};letter-spacing:${cs.letterSpacing}`;
+  m.textContent = sel.options[sel.selectedIndex].text;
+  document.body.appendChild(m);
+  sel.style.width = Math.ceil(m.getBoundingClientRect().width) + 32 + 'px';
+  m.remove();
+}
+function pickSub(v){ const i = subInfo(); if(!i) return; state[i.key] = v; update(); }
 
 function renderFilters(){
   document.querySelectorAll('.cat').forEach(b => b.classList.toggle('on', b.dataset.c === state.cat));
@@ -830,16 +852,14 @@ function renderFilters(){
   $('mrow').dataset.has = i ? '1' : '';
   $('tags').innerHTML = i ? ['all', ...i.list].map(x => `<button class="${state[i.key]===x?'on':''}" data-v="${esc(x)}">${x==='all'?'全部':esc(x)}</button>`).join('') : '';
   if(i){
-    $('subBtn').innerHTML = `${i.title}：<b>${state[i.key]==='all'?'全部':esc(state[i.key])}</b>`;
-    $('sheetT').textContent = i.title;
-    $('sheetRow').innerHTML = ['all', ...i.list].map(x => `<button class="${state[i.key]===x?'on':''}" data-v="${esc(x)}">${x==='all'?'全部':esc(x)}</button>`).join('');
+    $('subLbl').textContent = i.title + '：';
+    $('subSel').innerHTML = ['all', ...i.list].map(x => `<option value="${esc(x)}"${state[i.key]===x?' selected':''}>${x==='all'?'全部':esc(x)}</option>`).join('');
   }
+  fitSel($('subSel'));
   $('sort').value = $('sortM').value = state.sort;
 }
 $('tags').onclick = e => { const b = e.target.closest('button'); if(b) pickSub(b.dataset.v); };
-$('sheetRow').onclick = e => { const b = e.target.closest('button'); if(b) pickSub(b.dataset.v); };
-$('subBtn').onclick = () => $('shade').classList.add('open');
-$('shade').onclick = e => { if(e.target.id === 'shade') e.target.classList.remove('open'); };
+$('subSel').onchange = e => pickSub(e.target.value);
 $('q').oninput = e => { state.q = e.target.value.trim().toLowerCase(); update(); };
 $('sort').onchange = $('sortM').onchange = e => { state.sort = e.target.value; update(); };
 
