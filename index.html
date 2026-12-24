@@ -314,7 +314,7 @@ footer{background:linear-gradient(135deg,#d3e8da,#e4eed8);color:var(--mut)}
 footer a{color:var(--green-dk)}
 
 @media(max-width:900px){.deco{width:200px;opacity:.7}}
-@media(max-width:700px){.deco{display:none}.five{border-radius:36px 36px 0 0}}
+@media(max-width:700px){.shop>.deco{display:none}.five{border-radius:36px 36px 0 0}}
 @media(prefers-reduced-motion:reduce){.bg i,.deco *,.five:before{animation:none!important}}
 
 /* 回到頂端 */
@@ -484,6 +484,223 @@ body[data-page=shop] [data-pg=shop],body[data-page=philo] [data-pg=philo],body[d
   .nav::-webkit-scrollbar{display:none}
   .nav a{flex:1;text-align:center;padding:6px 8px;font-size:15px}
 }
+/* 手機字級放大（長輩友善） */
+@media(max-width:700px){
+body{font-size:19px}
+.brand{font-size:18px}
+.nav a{font-size:17px}
+.search input{font-size:18px}
+.eyebrow{font-size:16px}
+.intro p{font-size:17px}
+.stats{font-size:17px}
+.jump{font-size:17px}
+.stats b{font-size:23px}
+.cat[data-c=all] .ph{font-size:20px}
+.cat h3{font-size:18px}
+.cat p{font-size:16px}
+.five .lead{font-size:19px}
+.fcard .el{font-size:22px}
+.fcard h4{font-size:21px}
+.fcard .s{font-size:17px}
+.fcard .o{font-size:16px}
+.fnote{font-size:17px}
+.fsteps{font-size:16px}
+.lab{font-size:16px}
+.chip{font-size:17px}
+.count{font-size:17px}
+select{font-size:17px}
+.b{font-size:16px}
+.card .sub{font-size:16px}
+.card h4{font-size:18px}
+.card .tl{font-size:16px}
+.card .pr{font-size:19px}
+.card .pr span,.card .pr em{font-size:16px}
+.empty{font-size:19px}
+footer{font-size:16px}
+.x{font-size:20px}
+.crumb{font-size:16px}
+.tag{font-size:19px}
+.pgrid small{font-size:16px}
+.sku{font-size:16px}
+.p1 b{font-size:28px}
+.p2 b{font-size:21px}
+.lbl{font-size:16px}
+.vars button{font-size:17px}
+.vars button small{font-size:16px}
+.tags span{font-size:17px}
+.official{font-size:18px}
+.sec h3{font-size:20px}
+.sec p{font-size:18px}
+.feat li{font-size:18px}
+.ing span{font-size:17px}
+.note{font-size:16px}
+.gloss summary{font-size:18px}
+.gloss dt,.gloss dd{font-size:18px}
+.gnote{font-size:16px}
+.book-h b{font-size:20px}
+.book-h .lock{font-size:16px}
+.book-g{font-size:17px}
+.book h4{font-size:17px}
+.book ol{font-size:18px}
+.elchip{font-size:17px}
+.cmp2{font-size:16.5px}
+.intro h1{font-size:23px}
+.five h2{font-size:25px}
+.info h2{font-size:26px}
+.seg{font-size:18px}
+.fnode .sy{font-size:16px}
+.legend{font-size:16px}
+.fel{font-size:26px}
+.ftitle h3{font-size:25px}
+.ftitle p{font-size:18px}
+.fpanel dt,.fpanel dd{font-size:18px}
+.fbtn{font-size:18px}
+.lead{font-size:19px}
+.quote cite{font-size:17px}
+.quote.sm p{font-size:19px}
+.srcnote{font-size:16px}
+.eqc h3{font-size:25px}
+.eqs{font-size:17px}
+.eqc li{font-size:18px}
+.eqc li:before{font-size:16px}
+.eqo{font-size:28px}
+.cleg li{font-size:18px}
+.cleg b{font-size:20px}
+.cgroup{font-size:20px}
+.combo h4{font-size:19px}
+.combo p{font-size:17px}
+.cp+.cp:before{font-size:21px}
+.cchip{font-size:16px}
+.gutbox h3{font-size:23px}
+.gstats b,.astats b{font-size:30px}
+.gstats span,.astats span{font-size:17px}
+.gutbox ul{font-size:18px}
+.ablocks h4{font-size:20px}
+.ablocks p{font-size:18px}
+.quote:before{font-size:48px}
+.quote.sm:before{font-size:40px}
+.combo>p{font-size:18px}
+.sdiv{font-size:17px}
+}
+/* 手機：精簡頂部，讓「現在在哪、可以點什麼」一眼看懂 */
+@media(max-width:700px){
+  .top-in{padding:8px var(--gut) 6px;gap:6px 10px}
+  .nav{margin:0;padding:0;gap:6px}
+  .nav{gap:0;border-bottom:1px solid var(--line)}
+  .nav a,.nav a:hover,.nav a.on:hover{flex:1;padding:8px 2px 9px;font-size:17px;font-weight:500;color:var(--mut);background:none;border:0;border-bottom:3px solid transparent;border-radius:0;margin-bottom:-1px}
+  .nav a.on,.nav a.on:hover{background:none;color:var(--green-dk);font-weight:700;border-bottom-color:var(--green-dk)}
+  .intro{display:none}
+  .cats{margin-top:12px;gap:8px}
+  .cat{padding:7px 16px;border:1.5px solid var(--line)}
+  .cat h3{font-size:17px}
+  .cat.on{background:var(--green-dk);border-color:var(--green-dk);color:#fff}
+  .filters{margin:12px 0 6px;gap:8px}
+  .row .lab{display:none}
+  .row{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--gut) * -1);padding:2px var(--gut) 4px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .row::-webkit-scrollbar{display:none}
+  .chip{flex:none;white-space:nowrap}
+  .chip.on{background:var(--green-lt);border-color:var(--green);color:var(--green-dk)}
+}
+/* 頁籤：hover / active 都是文字下方一條短綠線（桌機、手機一致） */
+.nav a,.nav a:hover,.nav a.on,.nav a.on:hover{position:relative;background:none!important;border:0!important;border-radius:0;color:var(--mut);font-weight:500;box-shadow:none}
+.nav a:after{content:"";position:absolute;left:50%;bottom:0;width:0;height:3px;border-radius:2px;background:var(--green);transform:translateX(-50%);transition:width .18s}
+.nav a:hover,.nav a.on{color:var(--green-dk)}
+.nav a:hover:after,.nav a.on:after{width:56%}
+.nav a.on{font-weight:700}
+@media(max-width:700px){
+  .nav{border-bottom:0}
+  .nav a,.nav a:hover,.nav a.on,.nav a.on:hover{margin-bottom:0;padding:8px 2px 10px}
+}
+/* 分類（大）與子分類（小）做出明顯差異 */
+.row .chip{border-radius:9px;min-height:36px;padding:3px 14px;border:0;background:rgba(47,111,85,.08);color:var(--mut);font-weight:500}
+.row .chip:hover{background:rgba(47,111,85,.16);color:var(--green-dk)}
+.row .chip.on{background:var(--green-lt);color:var(--green-dk);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--green)}
+@media(max-width:700px){
+  .cats{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .cat{grid-column:span 2;justify-content:center;border-radius:14px;min-height:50px;padding:6px 4px;text-align:center}
+  .cat:nth-child(-n+2){grid-column:span 3}
+  .cat h3{font-size:17px;letter-spacing:.02em}
+  .row .chip{font-size:16px;min-height:38px}
+  .filters{margin-top:14px}
+}
+/* ===== 產品頁頂部：標題列／分類／子分類（參考版型） ===== */
+.ttl{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;padding-top:26px}
+.ttl h1{font-size:28px;letter-spacing:.1em}
+.ttl .stats{display:block;flex:none;margin:0;font-size:16px;color:var(--mut)}
+.ttl .desc{font-size:16px;color:var(--mut)}
+.fbar{margin:14px 0 8px}
+.fcats{display:flex;gap:8px;flex-wrap:wrap}
+.fcats .cat{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);box-shadow:none;font-size:17px;font-weight:600;color:var(--ink);white-space:nowrap}
+.fcats .cat small{font-size:15px;font-weight:500;color:var(--mut)}
+.fcats .cat{transition:none}
+.fcats .cat:hover{border-color:var(--green)}
+.fcats .cat.on,.fcats .cat.on:hover{background:var(--green-lt);border-color:var(--green-dk);color:var(--green-dk);font-weight:700}
+.ftags{display:flex;flex-wrap:wrap;gap:0 4px;margin-top:10px;padding-top:6px;border-top:1px solid var(--line)}
+.ftags button{position:relative;min-height:42px;padding:0 12px;font-size:16px;color:var(--mut);background:none;border:0;border-radius:0}
+.ftags button:hover{color:var(--green-dk)}
+.ftags button.on{color:var(--green-dk);font-weight:700}
+.ftags button.on:after{content:"";position:absolute;left:50%;bottom:3px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#d9a32b}
+.mrow,#sortM{display:none}
+.shade{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.4);display:none;align-items:flex-end}
+.shade.open{display:flex}
+.sheet{background:#fff;width:100%;max-height:75%;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px 24px}
+.sheet h2{font-size:19px;margin-bottom:10px}
+.srow{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+.srow button{min-height:50px;padding:0 10px;text-align:left;font-size:17px;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.srow button.on{color:var(--green-dk);font-weight:700}
+.srow button.on:after{content:"";display:inline-block;width:7px;height:7px;margin-left:8px;border-radius:50%;background:#d9a32b;vertical-align:middle}
+@media(max-width:700px){
+  .ttl{padding-top:14px;gap:2px 12px}
+  .ttl h1{font-size:22px}
+  .ttl .stats{font-size:15px}
+  .ttl .desc{display:none}
+  .fbar{margin:10px 0 4px}
+  .fcats{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--gut) * -1);padding:0 var(--gut) 2px;scrollbar-width:none}
+  .fcats::-webkit-scrollbar{display:none}
+  .fcats .cat{flex:none;min-height:46px;padding:0 16px;font-size:17px}
+  .ftags{display:none!important}
+  .mrow[data-has="1"]{display:flex;gap:8px;margin-top:10px}
+  .mrow{display:flex;gap:8px;margin-top:10px}
+  .mrow[data-has=""] .sbtn{display:none}
+  .mrow>*{min-width:0;min-height:46px}
+  .sbtn{flex:3}#sortM{flex:2}
+  .sbtn{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+  .sbtn b{color:var(--green-dk)}
+  #sortM{display:block;font-size:16px}
+  #sort{display:none}
+}
+/* 品牌頁：去掉突兀的圓角色塊；各分頁加入裝飾，且不被線條或內容壓住 */
+.aboutband{margin-top:0;background:none;border-radius:0;padding:72px 0 80px}
+.sect,.aboutband{position:relative}
+.sect .wrap,.aboutband .wrap{position:relative;z-index:1}
+.sect>.deco,.aboutband>.deco{top:26px;width:min(210px,20vw);opacity:.9}
+.deco{width:min(170px,16vw);z-index:0}
+.shop>.deco{top:10px}
+.fbar{position:relative;z-index:2}
+.deco.d-b .sun{animation-duration:9s}
+@media(max-width:900px){.deco{width:150px}}
+@media(max-width:700px){.sect>.deco,.aboutband>.deco{display:block;top:6px;width:96px;opacity:.55}}
+/* 子分類選單：置中、四角圓角 */
+.shade{align-items:center;justify-content:center;padding:20px}
+.sheet{width:min(440px,100%);max-height:80%;border-radius:24px;padding:20px 18px 18px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+@keyframes ripple{0%,100%{transform:scale(1);opacity:.3}50%{transform:scale(1.07);opacity:.55}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes twinkle{0%,100%{opacity:.3}50%{opacity:1}}
+.deco .rip{transform-box:fill-box;transform-origin:center;animation:ripple 7s ease-in-out infinite}
+.deco .r2{animation-delay:-2s}.deco .r3{animation-delay:-4s}
+.deco .fl{animation:bob 8s ease-in-out infinite}.deco .f2{animation-delay:-3s;animation-duration:10s}
+.deco .tw{animation:twinkle 4s ease-in-out infinite}.deco .t2{animation-delay:-1.3s}.deco .t3{animation-delay:-2.6s}
+.deco .hill{animation:bob 11s ease-in-out infinite}.deco .h2{animation-delay:-4s;animation-duration:14s}
+.deco.d-c{width:min(230px,22vw)}
+@media(prefers-reduced-motion:reduce){.deco *{animation:none!important}}
+/* 大面積背景裝飾：融入底色、不搶內容 */
+.shop,.sect,.aboutband{overflow-x:clip}
+.deco,.shop>.deco,.sect>.deco,.aboutband>.deco,.deco.d-c{position:absolute;display:block;right:-110px;left:auto;top:-30px;width:min(760px,64vw);opacity:.55;z-index:0;pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 45%,transparent 100%);mask-image:radial-gradient(closest-side,#000 45%,transparent 100%)}
+.deco svg{width:100%;height:auto;display:block}
+.deco.d-b{right:auto;left:-140px;top:60px}
+.deco.d-c{top:-10px;width:min(820px,70vw)}
+@media(max-width:900px){.deco,.shop>.deco,.sect>.deco,.aboutband>.deco,.deco.d-c{width:520px;right:-170px;opacity:.5}.deco.d-b{left:-200px;right:auto}}
+@media(max-width:700px){.deco,.shop>.deco,.sect>.deco,.aboutband>.deco,.deco.d-c{display:block;width:380px;top:0;right:-150px;opacity:.45}.deco.d-b{left:-170px;right:auto}}
 </style></head>
 <body>
 <header class="top"><div class="top-in">
@@ -491,7 +708,7 @@ body[data-page=shop] [data-pg=shop],body[data-page=philo] [data-pg=philo],body[d
   <nav class="nav" id="nav" aria-label="主選單"><a href="#shop" data-nav="shop">產品</a><a href="#philo" data-nav="philo">新手入門</a><a href="#combo" data-nav="combo">產品搭配</a><a href="#about" data-nav="about">品牌</a></nav>
   <label class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="q" type="search" placeholder="搜尋產品名稱、功效、成分" aria-label="搜尋產品">
+    <input id="q" type="search" placeholder="搜尋產品、功效、成分" aria-label="搜尋產品">
   </label>
 </div></header>
 
@@ -504,14 +721,11 @@ body[data-page=shop] [data-pg=shop],body[data-page=philo] [data-pg=philo],body[d
     </svg>
   </div>
   <div class="wrap">
-  <div class="intro">
-    <div><h1>產品圖鑑</h1><p>快速找產品、看介紹。可用名稱、功效或成分搜尋。</p><a class="jump" href="#philo">新手？看入門介紹 ↓</a></div>
-    <div class="stats" id="stats"></div>
-  </div>
-  <div class="cats" id="cats"></div>
-  <div class="filters">
-    <div class="row" id="subRow"></div>
-    <div class="row" id="needRow"></div>
+  <div class="ttl"><h1>產品圖鑑</h1><span class="stats" id="stats"></span><span class="desc">可用名稱、功效或成分搜尋</span></div>
+  <div class="fbar">
+    <div class="fcats" id="cats"></div>
+    <div class="ftags" id="tags"></div>
+    <div class="mrow" id="mrow"><button type="button" class="sbtn" id="subBtn"></button><select id="sortM" aria-label="排序"></select></div>
   </div>
   <div class="tools">
     <span class="count" id="count"></span>
@@ -526,13 +740,15 @@ body[data-page=shop] [data-pg=shop],body[data-page=philo] [data-pg=philo],body[d
   <div class="grid" id="grid"></div>
 </div></main>
 
-<section class="sect" id="philo" data-pg="philo"><div class="wrap" id="philoIn"></div></section>
+<div class="shade" id="shade"><div class="sheet"><h2 id="sheetT"></h2><div class="srow" id="sheetRow"></div></div></div>
+
+<section class="sect" id="philo" data-pg="philo"><div class="deco d-a" aria-hidden="true"><svg viewBox="0 0 260 200"><circle class="rip r1" cx="130" cy="120" r="34" fill="none" stroke="#5aa17f" stroke-width="2" opacity=".35"/><circle class="rip r2" cx="130" cy="120" r="58" fill="none" stroke="#5aa17f" stroke-width="2" opacity=".25"/><circle class="rip r3" cx="130" cy="120" r="82" fill="none" stroke="#a8cf9c" stroke-width="2" opacity=".35"/><path d="M130 176V104" stroke="#5aa17f" stroke-width="4" stroke-linecap="round" opacity=".55"/><path class="l1" d="M130 118C96 118 82 92 86 70C118 70 134 92 130 118Z" fill="#5aa17f" opacity=".45"/><path class="l2" d="M130 104C160 104 176 82 172 58C142 58 126 80 130 104Z" fill="#a8cf9c" opacity=".7"/><circle class="sun" cx="214" cy="34" r="16" fill="#f1d27c" opacity=".7"/></svg></div><div class="wrap" id="philoIn"></div></section>
 
 <section class="five" id="five" data-pg="philo"><div class="wrap" id="fiveIn"></div></section>
 
-<section class="sect" id="combo" data-pg="combo"><div class="wrap" id="comboIn"></div></section>
+<section class="sect" id="combo" data-pg="combo"><div class="deco d-b" aria-hidden="true"><svg viewBox="0 0 260 200"><circle class="fl f1" cx="98" cy="100" r="58" fill="#7fb899" opacity=".32"/><circle class="fl f2" cx="152" cy="100" r="58" fill="#f2b8b0" opacity=".38"/><circle class="sun" cx="125" cy="100" r="14" fill="#f1d27c" opacity=".85"/><circle class="fl f2" cx="226" cy="34" r="9" fill="#a8cf9c"/><circle class="fl f1" cx="30" cy="172" r="7" fill="#f5d8d4"/><circle class="fl f1" cx="232" cy="168" r="12" fill="#f1d27c" opacity=".5"/></svg></div><div class="wrap" id="comboIn"></div></section>
 
-<section class="aboutband" id="about" data-pg="about"><div class="wrap" id="aboutIn"></div></section>
+<section class="aboutband" id="about" data-pg="about"><div class="deco d-c" aria-hidden="true"><svg viewBox="0 0 260 200"><circle class="sun" cx="130" cy="110" r="52" fill="#f1d27c" opacity=".6"/><path class="hill" d="M0 200V150C40 120 90 126 130 148C170 126 220 120 260 150V200Z" fill="#a8cf9c" opacity=".55"/><path class="hill h2" d="M0 200V176C50 152 100 160 150 178C190 160 230 156 260 172V200Z" fill="#5aa17f" opacity=".4"/><circle class="tw" cx="40" cy="40" r="3.5" fill="#f1d27c"/><circle class="tw t2" cx="214" cy="46" r="3" fill="#7fb899"/><circle class="tw t3" cx="70" cy="76" r="2.5" fill="#f2b8b0"/></svg></div><div class="wrap" id="aboutIn"></div></section>
 
 <footer><div class="wrap">
   資料來源：<a href="https://tw.sunrider.com/shop" target="_blank" rel="noopener">官網</a>（擷取日期 2026-12-10）。本頁為個人整理，非官方網站，價格與規格以官網為準。<br>
@@ -571,32 +787,44 @@ const pic = id => dv(byId(id)).imgs[0];
 
 function renderStatic(){
   const nv = P.reduce((a, p) => a + p.variants.length, 0);
-  $('stats').innerHTML = `<span><b>${P.length}</b>款產品</span><span><b>${nv}</b>種規格口味</span>`;
-  $('cats').innerHTML = `<button class="cat" data-c="all"><div class="ph">全</div><div><h3>全部產品</h3><p>${P.length} 款</p></div></button>` +
-    CATS.map(c => `<button class="cat" data-c="${c.k}"><div class="ph"><img src="${esc(pic(c.pic))}" alt=""></div>
-     <div><h3>${esc(c.name)}</h3><p>${P.filter(p => inCat(p, c.k)).length} 款</p></div></button>`).join('');
+  $('stats').textContent = `${P.length} 款產品・${nv} 種規格口味`;
+  $('cats').innerHTML = [{k:'all', name:'全部'}, ...CATS].map(c => `<button class="cat" data-c="${c.k}">${esc(c.name)} <small>${P.filter(p => inCat(p, c.k)).length}</small></button>`).join('');
   $('cats').onclick = e => {
     const b = e.target.closest('.cat'); if(!b) return;
     state.cat = b.dataset.c; state.sub = 'all'; state.need = 'all'; update();
   };
+  $('sortM').innerHTML = $('sort').innerHTML;
 }
+
+// 子分類（草本／美容／生活）與健康需求（健康補給）共用同一套呈現
+function subInfo(){
+  if(state.cat === 'health') return {title:'子分類', list:M.needs, key:'need'};
+  if(['herbal','beauty','daily'].includes(state.cat)) return {title:'子分類', list:M.subs[state.cat], key:'sub'};
+  return null;
+}
+function pickSub(v){ const i = subInfo(); if(!i) return; state[i.key] = v; $('shade').classList.remove('open'); update(); }
 
 function renderFilters(){
   document.querySelectorAll('.cat').forEach(b => b.classList.toggle('on', b.dataset.c === state.cat));
-  const subs = ['herbal','beauty','daily'].includes(state.cat) ? M.subs[state.cat] : [];
-  $('subRow').innerHTML = subs.length
-    ? `<span class="lab">子分類</span><button class="chip ${state.sub==='all'?'on':''}" data-s="all">全部</button>` +
-      subs.map(s => `<button class="chip ${state.sub===s?'on':''}" data-s="${esc(s)}">${esc(s)}</button>`).join('')
-    : '';
-  $('needRow').innerHTML = state.cat === 'health'
-    ? `<span class="lab">健康需求</span><button class="chip ${state.need==='all'?'on':''}" data-n="all">全部</button>` +
-      M.needs.map(n => `<button class="chip ${state.need===n?'on':''}" data-n="${esc(n)}">${esc(n)}</button>`).join('')
-    : '';
+  const on = document.querySelector('.cat.on'), box = $('cats');
+  if(on && box.scrollWidth > box.clientWidth) box.scrollLeft = on.offsetLeft - (box.clientWidth - on.offsetWidth) / 2;
+  const i = subInfo();
+  $('tags').style.display = i ? '' : 'none';
+  $('mrow').dataset.has = i ? '1' : '';
+  $('tags').innerHTML = i ? ['all', ...i.list].map(x => `<button class="${state[i.key]===x?'on':''}" data-v="${esc(x)}">${x==='all'?'全部':esc(x)}</button>`).join('') : '';
+  if(i){
+    $('subBtn').innerHTML = `${i.title}：<b>${state[i.key]==='all'?'全部':esc(state[i.key])}</b> ▾`;
+    $('sheetT').textContent = i.title;
+    $('sheetRow').innerHTML = ['all', ...i.list].map(x => `<button class="${state[i.key]===x?'on':''}" data-v="${esc(x)}">${x==='all'?'全部':esc(x)}</button>`).join('');
+  }
+  $('sort').value = $('sortM').value = state.sort;
 }
-$('subRow').onclick = e => { const b = e.target.closest('.chip'); if(b){ state.sub = b.dataset.s; update(); } };
-$('needRow').onclick = e => { const b = e.target.closest('.chip'); if(b){ state.need = b.dataset.n; update(); } };
+$('tags').onclick = e => { const b = e.target.closest('button'); if(b) pickSub(b.dataset.v); };
+$('sheetRow').onclick = e => { const b = e.target.closest('button'); if(b) pickSub(b.dataset.v); };
+$('subBtn').onclick = () => $('shade').classList.add('open');
+$('shade').onclick = e => { if(e.target.id === 'shade') e.target.classList.remove('open'); };
 $('q').oninput = e => { state.q = e.target.value.trim().toLowerCase(); update(); };
-$('sort').onchange = e => { state.sort = e.target.value; update(); };
+$('sort').onchange = $('sortM').onchange = e => { state.sort = e.target.value; update(); };
 
 function haystack(p){
   const parts = [p.name, ...p.subs, ...p.needs];
